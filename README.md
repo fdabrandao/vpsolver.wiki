@@ -4,7 +4,7 @@ Copyright (C) 2013-2015, Filipe Brandão
 Faculdade de Ciencias, Universidade do Porto  
 Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 
---
+---
 VPSolver is a vector packing solver based on an arc-flow formulation with graph
 compression.  VPSolver generates very strong models (equivalent to Gilmore and
 Gomory's) that can be solved using general-purpose mixed-integer programming
