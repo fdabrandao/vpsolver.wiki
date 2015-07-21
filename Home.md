@@ -4,6 +4,10 @@ VPSolver is a vector packing solver based on an arc-flow formulation with graph 
    [poster]: http://www.dcc.fc.up.pt/~fdabrandao/papers/arcflow_poster.pdf
    [paper]: http://www.dcc.fc.up.pt/~fdabrandao/Vector_Packing_Solver
 
+### Wiki pages
+* [README](README)
+* [Docker Setup](Docker)
+
 ### Useful links
 * Project Homepage: [http://vpsolver.dcc.fc.up.pt/](http://vpsolver.dcc.fc.up.pt/)  
 * GiHub repository: [https://github.com/fdabrandao/vpsolver](https://github.com/fdabrandao/vpsolver)  
