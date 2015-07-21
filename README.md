@@ -20,11 +20,13 @@ Bitbucket Mirror: https://bitbucket.org/fdabrandao/vpsolver
 
 ## Requirements:
 #### Mandatory:
+
 * MIP solver: Gurobi, CPLEX, GLPK, COIN-OR, SCIP, lp_solve, ...  
 * `g++ >= 4.8`
 * `make >= 3.81`
       
 #### Optional (for the python interface):
+
 * `python 2.7`
 * `python-pip`
 * `python-dev`
@@ -33,6 +35,7 @@ Bitbucket Mirror: https://bitbucket.org/fdabrandao/vpsolver
  
 #### Platforms
 It has been successfully compiled and run on the following platforms:
+
 * **Linux**
 * **Mac OS X**
 * On a large variety of platforms including **Windows** using a Docker container.
@@ -69,6 +72,7 @@ user@locahost ~$ docker build -t fdabrandao/vpsolver vpsolver
 ## Scripts
 VPSolver includes several scripts for solving arc-flow models using different
 solvers:
+
 * `scripts/vpsolver_gurobi.sh`  - Gurobi
 * `scripts/vpsolver_cplex.sh`   - IBM CPLEX
 * `scripts/vpsolver_coinor.sh`  - COIN-OR CBC
@@ -78,6 +82,7 @@ solvers:
 
 ## Examples:
 VPSolver includes several examples:
+
 * `examples/example.sh` - shell commands
 * `examples/example.py` - usage examples of pyvpsolver (the python interface)
 * `examples/example_vbp.py` - solves vector packing instances using pyvpsolver
@@ -85,6 +90,7 @@ VPSolver includes several examples:
 * `examples/example_vsbpp.py` - solves variable-sized bin packing instances
 
 ## Folders:
+
 * `docs/`       - documentation
 * `bin/`        - vpsolver executables
 * `scripts/`    - vpsolver scripts
@@ -96,26 +102,26 @@ VPSolver includes several examples:
 ## Reports
 VPSolver was proposed in:
 
-Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
+* Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
 General Arc-flow Formulation with Graph Compression. Technical Report
 DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
 Porto, Portugal.
-Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887)
+Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887).
 
 See also:
 
-Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
+* Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-13,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.
 
-Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
+* Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-09,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.
 
-Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
+* Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
 Master’s thesis, Faculdade de Ciências da Universidade do Porto, Portugal.
 
-Computational results on several benchmark test data sets:  
+* Computational results on several benchmark test data sets:  
 http://www.dcc.fc.up.pt/~fdabrandao/research/vpsolver/results/
 
 
