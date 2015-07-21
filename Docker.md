@@ -1,8 +1,7 @@
-Docker Setup
-------------------
+## Docker Setup
 Install Docker [[Docker installation instructions](https://docs.docker.com/installation/)].
 
-Option 1: simply `pull` VPSolver from Docker repo (without building):
+Option 1: simply `pull` VPSolver from Docker repository (without building):
 
 ```bash
 user@locahost ~$ docker pull fdabrandao/vpsolver
@@ -15,8 +14,7 @@ user@locahost ~$ git clone git@github.com:fdabrandao/vpsolver.git vpsolver
 user@locahost ~$ docker build -t fdabrandao/vpsolver vpsolver
 ```
 
-Usage
-------------------
+## Usage
 Directly using the command line interface:
 
 ```bash
@@ -25,7 +23,7 @@ root@55d14f6b6f32:~# python examples/example.py
 ...
 ```
 
-or through the VPSolver Web APP (example URL: http://172.17.0.60:5555/):
+or through the VPSolver Web APP (example URL: `http://172.17.0.60:5555/`):
 
 ```bash
 user@locahost ~$ docker run -it -p 5555 fdabrandao/vpsolver 
@@ -42,8 +40,7 @@ eth0      Link encap:Ethernet  HWaddr 02:42:ac:11:00:3c
 ...
 ```
 
-Advanced
-------------------
+## Advanced
 Run vpsolver in background:
 
 ```bash
@@ -74,4 +71,6 @@ user@locahost ~$ docker stop $(docker ps -a | grep fdabrandao/vpsolver | cut -d"
 user@locahost ~$ docker rm $(docker ps -a | grep fdabrandao/vpsolver | cut -d" " -f1)
 ```
 
- Copyright © Filipe Brandão. All rights reserved. [[Contact](http://www.dcc.fc.up.pt/~fdabrandao/)]
+***
+Copyright © Filipe Brandão. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>. 
+[[Homepage](http://www.dcc.fc.up.pt/~fdabrandao/)]
