@@ -120,5 +120,5 @@ http://www.dcc.fc.up.pt/~fdabrandao/research/vpsolver/results/
 
 
 ***
-Copyright © Filipe Brandão. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>. 
-[[Homepage](http://www.dcc.fc.up.pt/~fdabrandao/)]
+Copyright © Filipe Brandão. All rights reserved.  
+E-mail: <fdabrandao@dcc.fc.up.pt>. [[Homepage](http://www.dcc.fc.up.pt/~fdabrandao/)]
