@@ -1,17 +1,18 @@
-Setup
+Docker Setup
 ------------------
 Install Docker [[Docker installation instructions](https://docs.docker.com/installation/)].
 
-Option 1: `clone` VPSolver and `build` locally:
-
-```bash 
-user@locahost ~$ git clone git@github.com:fdabrandao/vpsolver.git
-user@locahost ~$ docker build -t fdabrandao/vpsolver .
-```
-Option 2: simply `pull` VPSolver from Docker repo:
+Option 1: simply `pull` VPSolver from Docker repo (without building):
 
 ```bash
 user@locahost ~$ docker pull fdabrandao/vpsolver
+```
+
+Option 2: `clone` VPSolver and `build` locally:
+
+```bash 
+user@locahost ~$ git clone git@github.com:fdabrandao/vpsolver.git vpsolver
+user@locahost ~$ docker build -t fdabrandao/vpsolver vpsolver
 ```
 
 Usage
