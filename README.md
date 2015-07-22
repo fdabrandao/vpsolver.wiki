@@ -49,7 +49,7 @@ $ bash compile.sh
 With the python interface: 
 
 ```bash
-$ pip install -r requirements.txt
+$ sudo pip install -r requirements.txt
 $ sudo python setup.py install  
 ```
 
