@@ -199,6 +199,24 @@ end;
  * <a name="LOAD_VBP"></a>**LOAD_VBP**: `$LOAD_VBP[name]{fname, i0=0, d0=0}`
 
   Description: loads a vector packing instance from `fname`.  
+
+  Produces:
+   * `param name_m`: number of different item types;
+   * `param name_n`: total number of items;
+   * `param name_p`: number of dimensions;
+   * `param name_W`: bin capacity;
+   * `param name_b`: item demands;
+   * `param name_w`: item weights;
+   * if `name` does not include any index name:
+    * `set name_I`: index set for items;
+    * `set name_D`: index set for dimensions;
+   * if `name{Iname}` includes an index name for the set of items:
+    * `set Iname`: index set for items;
+    * `set name_D`: index set for dimensions;   
+   * if `name{Iname, Dname}` includes an index name for the set of items and for the set of dimensions:
+    * `set Iname`: index set for items;
+    * `set Dname`: index set for dimensions;
+
   Examples:
 
   `instance.vbp`:
@@ -233,12 +251,85 @@ end;
   param instance1_b{I};   # item demands
   param instance1_w{I,D}; # item weights
   ```
-  Note: the names for index sets (e.g., `I` and `D` in `$LOAD_VBP[name{I,D}]{...}`) are optional. ` $LOAD_VBP[name{I}]{...}` and `$LOAD_VBP[name]{...}` are valid and the default names for the index sets are `name_I` and `name_D`.
 
  * <a name="FLOW"></a>**FLOW**: `$FLOW[zvar]{W, w, b, bounds=None}`
 
+  Description: generates an arc-flow model for a vector packing instance.
+
+  Parameters:
+   * `W`: bin capacity;
+   * `w`: item weights;
+   * `b`: item demands (may include strings with variable names if the demand is not fixed);
+   * `bounds`: maximum demand for each item.  
+
+  Produces:
+   * an arc flow model for a vector packing instance.
+
+  Examples:
+
+  ```ampl
+  $LOAD_VBP[instance1{I,D}]{"instance.vbp",1};
+  var x{I}, >= 0;
+  $FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};    
+
+  minimize obj: Z;
+  s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
+
+  solve;
+  end;
+  ```
+ 
+  is replaced by:
+
+  ```ampl
+  var x{I}, >= 0;  
+  /* arc-flow model for instance.vbp */
+  /* Z is the amount of flow on the feedback arc */
+  /* x[i] = amount of flow on arcs associated with item i */
+  minimize obj: Z;
+  s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
+
+  solve;
+  end;
+  ```
+
  * <a name="GRAPH"></a>**GRAPH**: `$GRAPH[Vname, Aname]{W, w, labels, bounds=None}`
 
+  Description: generates an arc-flow graph for a vector packing instance.  
+
+  Parameters:
+   * `W`: bin capacity;
+   * `w`: item weights;
+   * `labels`: item labels ;
+   * `bounds`: maximum demand for each item.
+
+  Produces:
+   * `set Vname`: a set of vertices;
+   * `set Aname`: a set of arcs.
+
+  Examples:
+
+  ```ampl
+  $LOAD_VBP[instance1{I,D}]{"instance.vbp", i0=1}; 
+  $GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
+  
+  # objective:
+  maximize obj: Z;
+
+  # flow conservation constraints:
+  s.t. flowcon{k in V diff {'S','T'}}: 
+    sum{(u,v,i) in A: v == k} f[u,v,i] - sum{(u,v,i) in A: u == k} f[u, v, i] = 0;
+  s.t. flowconS: sum{(u,v,i) in A: u == 'S'} f[u,v,i] = Z;
+  s.t. flowconT: sum{(u,v,i) in A: v == 'T'} f[u,v,i] = Z;
+
+  # demand constraints:
+  s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= instance1_b[i];
+
+  solve;
+  end;
+  ```
+
+ Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labelled with `'LOSS'`.
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
