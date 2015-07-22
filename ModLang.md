@@ -208,14 +208,14 @@ end;
    * `param name_b`: item demands;
    * `param name_w`: item weights;
    * if `name` does not include any index name:
-    * `set name_I`: index set for items;
-    * `set name_D`: index set for dimensions;
+     * `set name_I`: index set for items;
+     * `set name_D`: index set for dimensions;
    * if `name{Iname}` includes an index name for the set of items:
-    * `set Iname`: index set for items;
-    * `set name_D`: index set for dimensions;   
+     * `set Iname`: index set for items;
+     * `set name_D`: index set for dimensions;   
    * if `name{Iname, Dname}` includes an index name for the set of items and for the set of dimensions:
-    * `set Iname`: index set for items;
-    * `set Dname`: index set for dimensions;
+     * `set Iname`: index set for items;
+     * `set Dname`: index set for dimensions;
 
   Examples:
 
