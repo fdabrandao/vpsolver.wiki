@@ -1,4 +1,4 @@
-## PyMPL (an AMPL extension)
+## PyMPL
 
 PyMPL is a python extension to the AMPL modelling language that adds new statements for evaluating python code within AMPL models.
 
@@ -7,20 +7,67 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 ``vector_packing.mod``:
 
 ```ampl
-# load a vector packing instance from a file
+# Load a vector packing instance from a file
 $LOAD_VBP[instance1{I,D}]{"instance1.vbp", i0=1};
 
 var x{I}, >= 0;
 
-# generate an arc-flow model for instance1:
+# Generate an arc-flow model for instance1:
 $FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
-# variable declarations and flow conservation constraints will be created here
+# Variable declarations and flow conservation constraints will be created here
 
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
 
 solve;
 display Z;
+end;
+```
+
+``variable_size_bin_packing.mod``:
+
+```ampl
+# Evaluate python code:
+$EXEC{
+# Bin capacities:
+W1 = [100]
+W2 = [120]
+W3 = [150]
+
+# Bin costs:
+Costs = [100, 120, 150]
+
+# Item weights:
+ws = [[10], [14], [17], [19], [24], [29], [32], [33], [36],
+      [38], [40], [50], [54], [55], [63], [66], [71], [77],
+      [79], [83], [92], [95], [99]]
+
+# Item demands:
+b = [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]
+};
+
+# Generate a parameter 'b' for the demand:
+$PARAM[b{I}]{b, i0=1};
+
+# Generate a parameter 'C' for the cost:
+$PARAM[C{T}]{Costs, i0=1};
+
+# Feedback arcs for each graph:
+var Z{T}, integer, >= 0;
+# Assignment variables:
+var x{T, I}, integer, >= 0;
+# Generate an arc-flow graph for each bin type:
+$FLOW[^Z[1]]{W1, ws, ["x[1, %d]"%i for i in _sets['I']]};
+$FLOW[^Z[2]]{W2, ws, ["x[2, %d]"%i for i in _sets['I']]};
+$FLOW[^Z[3]]{W3, ws, ["x[3, %d]"%i for i in _sets['I']]};
+# Note: the ^prefix is used to avoid the redefinition of Z
+
+minimize obj: sum{t in T} C[t] * Z[t];
+s.t. demand{i in I}: sum{t in T} x[t, i] >= b[i];
+
+solve;
+display{t in T} Z[t]; # number of bins of type t used
+display sum{t in T} C[t] * Z[t]; # cost
 end;
 ```
 
@@ -49,6 +96,8 @@ There are three types of calls:
  * [LOAD_VBP](#LOAD_VBP): `$LOAD_VBP[name]{fname, i0=0, d0=0}`
  * [FLOW](#FLOW): `$FLOW[zvar]{W, w, b, bounds=None}`
  * [GRAPH](#GRAPH): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
+
+**Note**: The values between `[]` are usually used to name new AMPL definitions of variables, constraints, sets, or parameters. Names starting with a `^` prefix will produce everything the are expected to except AMPL definitions with such names.
 
 ### Detailed description of general PyMPL statements
 
@@ -151,13 +200,13 @@ There are three types of calls:
    * AMPL:
      * `'set_name'`: set name.
    * Python:
-     * `values`: list of values;
+     * `values`: list of values.
 
   Creates:
    * AMPL:
      * a set named `'set_name'`.
    * Python:
-     * `_set['set_name']`: list of values;
+     * `_set['set_name']`: list of values.
 
   Examples:  
 
@@ -191,7 +240,7 @@ There are three types of calls:
    * AMPL:
      * a parameter named `'param_name'`.
    * Python:
-     * `_param['param_name']`: dictionary with the parameter data;
+     * `_param['param_name']`: dictionary with the parameter data.
 
   Examples:  
 
@@ -284,7 +333,7 @@ There are three types of calls:
 
  * <a name="LOAD_VBP"></a>**LOAD_VBP**: `$LOAD_VBP[name]{fname, i0=0, d0=0}`
 
-  Description: loads a vector packing instance.
+  Description: loads a vector packing instances.
 
   Parameters:
    * AMPL:
@@ -347,7 +396,7 @@ There are three types of calls:
 
  * <a name="FLOW"></a>**FLOW**: `$FLOW[zvar_name]{W, w, b, bounds=None}`
 
-  Description: generates an arc-flow model for a vector packing instance.
+  Description: generates arc-flow models for vector packing instances.
   
   Parameters:
    * AMPL:
@@ -395,7 +444,7 @@ There are three types of calls:
 
  * <a name="GRAPH"></a>**GRAPH**: `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
 
-  Description: generates an arc-flow graph for a vector packing instance.  
+  Description: generates arc-flow graphs for vector packing instances.  
 
   Parameters:
    * AMPL:
