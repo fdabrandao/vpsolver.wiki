@@ -23,7 +23,7 @@ display Z;
 end;
 ```
 
-## PyMPL Calls
+## PyMPL statements
 
 There are three types of calls:
 
@@ -54,6 +54,15 @@ There are three types of calls:
  * <a name="EVAL"></a>**EVAL**: `${python expression}`
 
   Description: is replaced by the result of `eval("python expression")`.  
+
+  Parameters:
+   * Python:
+     * valid python expression.
+
+  Creates:
+   * AMPL:
+     * is replaced by the result of evaluating the expression.
+
   Examples:  
   ```ampl
   ...
@@ -70,6 +79,14 @@ There are three types of calls:
  * <a name="STMT"></a>**STMT**: `$STMT{python expression};`
 
   Description: is replaced by the result of `eval("python expression")`.  
+
+  Parameters:
+   * Python:
+     * valid python expression.
+
+  Creates:
+   * AMPL:
+     * is replaced by the result of evaluating the expression.
 
   Examples:  
 
@@ -91,6 +108,17 @@ There are three types of calls:
  * <a name="EXEC"></a>**EXEC**: `$EXEC{python code};`
 
   Description: evaluates`exec(code)` (i.e., runs python code).  
+  
+  Parameters:
+   * Python:
+     * valid python code.
+
+  Creates:
+   * AMPL:
+     * May create anything that results from calls to PyMPL commands.
+   * Python:
+     * May create new python variables/functions/etc. that can be used in the following statements.
+
   Examples:  
 
   ```ampl
@@ -116,7 +144,20 @@ There are three types of calls:
 
  * <a name="SET"></a>**SET**: `$SET[set_name]{values};`
 
-  Description: creates an AMPL set  named `set_name`.  
+  Description: creates an AMPL sets.
+
+  Parameters:
+   * AMPL:
+     * `'set_name'`: set name.
+   * Python:
+     * `values`: list of values;
+
+  Creates:
+   * AMPL:
+     * a set named `'set_name'`.
+   * Python:
+     * `_set['set_name']`: list of values;
+
   Examples:  
 
   ```ampl
@@ -136,19 +177,20 @@ There are three types of calls:
 
  * <a name="PARAM"></a>**PARAM**: `$PARAM[param_name]{values, i0=0};`
 
-  Description: creates an AMPL param  named `param_name`.  
+  Description: creates AMPL parameters.
 
   Parameters:
    * AMPL:
      * `'param_name'`: parameter name.
    * Python:
-     * `values`
+     * `values`: dictionary of key:value pairs or a list of values;
+     * `i0`: initial index if `values` is a list of values.
 
   Creates:
    * AMPL:
-     * 
+     * a parameter named `'param_name'`.
    * Python:
-     * 
+     * `_param['param_name']`: dictionary with the parameter data;
 
   Examples:  
 
@@ -264,8 +306,8 @@ There are three types of calls:
      * `set name_I`: index set for items (if no other name was specified);
      * `set name_D`: index set for dimensions (if no other name was specified).
    * Python:
-     * `_set['set_name']` variables for each set;
-     * `_param['param_name']` variables for each param;
+     * `_set['set_name']` lists for each set;
+     * `_param['param_name']` dictionaries for each param;
 
   Examples:
 
