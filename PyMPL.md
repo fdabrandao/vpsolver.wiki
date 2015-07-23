@@ -341,9 +341,9 @@ There are three types of calls:
      * Option 2: `'name{Iname}'` -> symbolic name for the instance and for the index set;
      * Option 3: `'name{Iname, Dname}'` -> symbolic name for the instance, for the index set and for the dimension set;
    * Python:
-     * `'fname'`: file name;
-     * `'i0'`: initial index for items (default 0);
-     * `'d0'`: initial index for dimensions (default 0);
+     * `fname`: file name;
+     * `i0`: initial index for items (default 0);
+     * `d0`: initial index for dimensions (default 0);
 
   Creates:
    * AMPL:
