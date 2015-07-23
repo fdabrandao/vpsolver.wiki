@@ -137,6 +137,19 @@ There are three types of calls:
  * <a name="PARAM"></a>**PARAM**: `$PARAM[param_name]{values, i0=0};`
 
   Description: creates an AMPL param  named `param_name`.  
+
+  Parameters:
+   * AMPL:
+     * `'param_name'`: parameter name.
+   * Python:
+     * `values`
+
+  Creates:
+   * AMPL:
+     * 
+   * Python:
+     * 
+
   Examples:  
 
   ```ampl
@@ -162,7 +175,20 @@ There are three types of calls:
 
  * <a name="VAR"></a>**VAR**: `$VAR[var_name]{typ="", lb=None, ub=None};`
  
-  Description: creates an AMPL variable  named `var_name`.  
+  Description: creates AMPL variables.
+
+  Parameters:
+   * AMPL:
+     * `'var_name'`: variable name.
+   * Python:
+     * `typ`: variable type (e.g., "integer");
+     * `lb`: variable lower bound;
+     * `ub`: variable upper bound.
+
+  Creates:
+   * AMPL:
+     * creates a variable named `'var_name'`.
+
   Examples:  
 
   ```ampl
@@ -183,7 +209,20 @@ There are three types of calls:
 
  * <a name="CON"></a>**CON**: `$CON[constraint_name]{lincomb, sign, rhs};`
 
-  Description: creates an AMPL constraint  named `constraint_name`.  
+  Description: creates AMPL constraints.
+
+  Parameters:
+   * AMPL:
+     * `'constraint_name'`: constraint name.
+   * Python:
+     * `lincomb`: list of pairs (variable name, coefficient);
+     * `sign`: constraint type (">=", "==", "<=");
+     * `rhs`: right-hand-side value.
+
+  Creates:
+   * AMPL:
+     * a constraint named `'constraint_name'`.
+  
   Examples:
 
   ```ampl
@@ -278,7 +317,7 @@ There are three types of calls:
 
   Creates:
    * AMPL:
-     * an arc-flow model for the vector packing instance;
+     * an arc-flow model for the vector packing instance (variables and constraints);
      * a variable `'zvar_name'` for the amount of flow in the feedback arc.
    * Python:
      * stores information for solution extraction.
