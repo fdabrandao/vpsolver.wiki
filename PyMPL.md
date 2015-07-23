@@ -1,6 +1,6 @@
-## ModLang (AMPL extension)
+## PyMPL (AMPL extension)
 
-ModLang is a AMPL extension that adds new statements for evaluating python code inside an AMPL model.
+PyMPL is an AMPL extension that adds new statements for evaluating python code within AMPL models.
 
 ## Example
 
@@ -23,7 +23,7 @@ display Z;
 end;
 ```
 
-## ModLang Calls
+## PyMPL Calls
 
 There are three types of calls:
 
@@ -31,12 +31,12 @@ There are three types of calls:
  
  * [EVAL](#EVAL): `${python expression}`
 
-2. `$CMD{python arguments or code};`
+2. `$CMD{python parameters or code};`
 
  * [STMT](#STMT): `$STMT{python expression};`
  * [EXEC](#EXEC): `$EXEC{python code};`
 
-3. `$CMD[AMPL arguments]{python arguments or code};` 
+3. `$CMD[AMPL parameters]{python parameters or code};` 
 
  * [SET](#SET): `$SET[set_name]{values};`
  * [PARAM](#PARAM): `$PARAM[param_name]{values, i0=0};`
@@ -299,15 +299,19 @@ There are three types of calls:
 
   Description: generates an arc-flow graph for a vector packing instance.  
 
-  Parameters:
+  AMPL parameters:
+   * `V_name`: name for the set of vertices;
+   * `A_name`: name for the set of arcs.
+
+  Python Parameters:
    * `W`: bin capacity;
    * `w`: item weights;
    * `labels`: item labels ;
    * `bounds`: maximum demand for each item.
 
   Produces:
-   * `set V_name`: a set of vertices;
-   * `set A_name`: a set of arcs.
+   * `set 'V_name'`: a set of vertices;
+   * `set 'A_name'`: a set of arcs.
 
   Examples:
 
