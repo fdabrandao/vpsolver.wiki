@@ -49,7 +49,7 @@ There are three types of calls:
  * [FLOW](#FLOW): `$FLOW[zvar]{W, w, b, bounds=None}`
  * [GRAPH](#GRAPH): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
 
-### Details
+### Detailed description of general PyMPL statements
 
  * <a name="EVAL"></a>**EVAL**: `${python expression}`
 
@@ -198,26 +198,35 @@ There are three types of calls:
   s.t. xyz: +5*x1+15*x2+10*x3 >= 20;
   ```
 
+### Detailed description of vector packing and arc-flow statements
+
  * <a name="LOAD_VBP"></a>**LOAD_VBP**: `$LOAD_VBP[name]{fname, i0=0, d0=0}`
 
-  Description: loads a vector packing instance from `fname`.  
+  Description: loads a vector packing instance.
 
-  Produces:
-   * `param name_m`: number of different item types;
-   * `param name_n`: total number of items;
-   * `param name_p`: number of dimensions;
-   * `param name_W`: bin capacity;
-   * `param name_b`: item demands;
-   * `param name_w`: item weights;
-   * if `name` does not include any index name:
-     * `set name_I`: index set for items;
-     * `set name_D`: index set for dimensions;
-   * if `name{Iname}` includes an index name for the set of items:
-     * `set Iname`: index set for items;
-     * `set name_D`: index set for dimensions;   
-   * if `name{Iname, Dname}` includes an index name for the set of items and for the set of dimensions:
-     * `set Iname`: index set for items;
-     * `set Dname`: index set for dimensions;
+  Parameters:
+   * AMPL:
+     * Option 1: `'name'` -> symbolic name for the instance;
+     * Option 2: `'name{Iname}'` -> symbolic name for the instance and for the index set;
+     * Option 3: `'name{Iname, Dname}'` -> symbolic name for the instance, for the index set and for the dimension set;
+   * Python:
+     * `'fname'`: file name;
+     * `'i0'`: initial index for items (default 0);
+     * `'d0'`: initial index for dimensions (default 0);
+
+  Creates:
+   * AMPL:
+     * `param name_m`: number of different item types;
+     * `param name_n`: total number of items;
+     * `param name_p`: number of dimensions;
+     * `param name_W`: bin capacity;
+     * `param name_b`: item demands;
+     * `param name_w`: item weights;
+     * `set name_I`: index set for items (if no other name was specified);
+     * `set name_D`: index set for dimensions (if no other name was specified).
+   * Python:
+     * `_set['set_name']` variables for each set;
+     * `_param['param_name']` variables for each param;
 
   Examples:
 
@@ -254,18 +263,25 @@ There are three types of calls:
   param instance1_w{I,D}; # item weights
   ```
 
- * <a name="FLOW"></a>**FLOW**: `$FLOW[zvar]{W, w, b, bounds=None}`
+ * <a name="FLOW"></a>**FLOW**: `$FLOW[zvar_name]{W, w, b, bounds=None}`
 
   Description: generates an arc-flow model for a vector packing instance.
-
+  
   Parameters:
-   * `W`: bin capacity;
-   * `w`: item weights;
-   * `b`: item demands (may include strings with variable names if the demand is not fixed);
-   * `bounds`: maximum demand for each item.  
+   * AMPL:
+     * `zvar_name`: variable name for the amount of flow in the feedback arc (which corresponds to the number of bins used);
+   * Python:
+     * `W`: bin capacity;
+     * `w`: item weights;
+     * `b`: item demands (may include strings with variable names if the demand is not fixed);
+     * `bounds`: maximum demand for each item.  
 
-  Produces:
-   * an arc flow model for a vector packing instance.
+  Creates:
+   * AMPL:
+     * an arc-flow model for the vector packing instance;
+     * a variable `'zvar_name'` for the amount of flow in the feedback arc.
+   * Python:
+     * stores information for solution extraction.
 
   Examples:
 
@@ -299,26 +315,33 @@ There are three types of calls:
 
   Description: generates an arc-flow graph for a vector packing instance.  
 
-  AMPL parameters:
-   * `V_name`: name for the set of vertices;
-   * `A_name`: name for the set of arcs.
+  Parameters:
+   * AMPL:
+     * `V_name`: name for the set of vertices;
+     * `A_name`: name for the set of arcs.
+   * Python:
+     * `W`: bin capacity;
+     * `w`: item weights;
+     * `labels`: item labels ;
+     * `bounds`: maximum demand for each item.
 
-  Python Parameters:
-   * `W`: bin capacity;
-   * `w`: item weights;
-   * `labels`: item labels ;
-   * `bounds`: maximum demand for each item.
-
-  Produces:
-   * `set 'V_name'`: a set of vertices;
-   * `set 'A_name'`: a set of arcs.
+  Creates:
+   * AMPL:
+     * `set 'V_name'`: set of vertices;
+     * `set 'A_name'`: set of arcs.
+   * Python:
+     * `_sets['V_name']`: set of vertices;
+     * `_sets['A_name']`: set of arcs;
 
   Examples:
 
   ```ampl
   $LOAD_VBP[instance1{I,D}]{"instance.vbp", i0=1}; 
   $GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
-  
+
+  var Z, integer, >= 0; # amount of flow in the feedback arc
+  var f{A}, integer, >= 0; # amount of flow in each arc
+
   # objective:
   maximize obj: Z;
 
@@ -335,7 +358,7 @@ There are three types of calls:
   end;
   ```
 
- Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labelled with `'LOSS'`.
+ Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labeled with `'LOSS'`.
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
