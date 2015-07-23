@@ -333,7 +333,7 @@ There are three types of calls:
 
  * <a name="LOAD_VBP"></a>**LOAD_VBP**: `$LOAD_VBP[name]{fname, i0=0, d0=0}`
 
-  Description: loads a vector packing instances.
+  Description: loads vector packing instances.
 
   Parameters:
    * AMPL:
