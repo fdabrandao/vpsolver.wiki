@@ -23,18 +23,20 @@ display Z;
 end;
 ```
 
-## ModLang Statements
+## ModLang Calls
 
-1. `${...}`
+There are three types of calls:
+
+1. `${python code}`
  
- * [EVAL](#EVAL): `${expression}`
+ * [EVAL](#EVAL): `${python expression}`
 
-2. `$CMD{...};`
+2. `$CMD{python arguments or code};`
 
- * [STMT](#STMT): `$STMT{expression};`
+ * [STMT](#STMT): `$STMT{python expression};`
  * [EXEC](#EXEC): `$EXEC{python code};`
 
-3. `$CMD[...]{...};` 
+3. `$CMD[AMPL arguments]{python arguments or code};` 
 
  * [SET](#SET): `$SET[set_name]{values};`
  * [PARAM](#PARAM): `$PARAM[param_name]{values, i0=0};`
@@ -45,13 +47,13 @@ end;
 
  * [LOAD_VBP](#LOAD_VBP): `$LOAD_VBP[name]{fname, i0=0, d0=0}`
  * [FLOW](#FLOW): `$FLOW[zvar]{W, w, b, bounds=None}`
- * [GRAPH](#GRAPH): `$GRAPH[Vname, Aname]{W, w, labels, bounds=None}`
+ * [GRAPH](#GRAPH): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
 
 ### Details
 
- * <a name="EVAL"></a>**EVAL**: `${expression}`
+ * <a name="EVAL"></a>**EVAL**: `${python expression}`
 
-  Description: is replaced by the result of `eval("expression")`.  
+  Description: is replaced by the result of `eval("python expression")`.  
   Examples:  
   ```ampl
   ...
@@ -65,9 +67,9 @@ end;
   ...
   ```
 
- * <a name="STMT"></a>**STMT**: `$STMT{expression};`
+ * <a name="STMT"></a>**STMT**: `$STMT{python expression};`
 
-  Description: is replaced by the result of `eval("expression")`.  
+  Description: is replaced by the result of `eval("python expression")`.  
 
   Examples:  
 
@@ -86,7 +88,7 @@ end;
   ```
   Note: `$STMT{expression};` is equivalent to `${expression}` ([EVAL](#EVAL)).
 
- * <a name="EXEC"></a>**EXEC**: `$EXEC{code};`
+ * <a name="EXEC"></a>**EXEC**: `$EXEC{python code};`
 
   Description: evaluates`exec(code)` (i.e., runs python code).  
   Examples:  
@@ -293,7 +295,7 @@ end;
   end;
   ```
 
- * <a name="GRAPH"></a>**GRAPH**: `$GRAPH[Vname, Aname]{W, w, labels, bounds=None}`
+ * <a name="GRAPH"></a>**GRAPH**: `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
 
   Description: generates an arc-flow graph for a vector packing instance.  
 
@@ -304,8 +306,8 @@ end;
    * `bounds`: maximum demand for each item.
 
   Produces:
-   * `set Vname`: a set of vertices;
-   * `set Aname`: a set of arcs.
+   * `set V_name`: a set of vertices;
+   * `set A_name`: a set of arcs.
 
   Examples:
 
