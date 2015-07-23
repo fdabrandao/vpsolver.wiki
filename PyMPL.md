@@ -1,6 +1,6 @@
-## PyMPL (AMPL extension)
+## PyMPL (an AMPL extension)
 
-PyMPL is an AMPL extension that adds new statements for evaluating python code within AMPL models.
+PyMPL is a python extension to the AMPL modelling language that adds new statements for evaluating python code within AMPL models.
 
 ## Example
 
@@ -11,9 +11,10 @@ PyMPL is an AMPL extension that adds new statements for evaluating python code w
 $LOAD_VBP[instance1{I,D}]{"instance1.vbp", i0=1};
 
 var x{I}, >= 0;
-# generate an arc-flow model for instance1
-# variable declarations and flow conservation constraints will be created here
+
+# generate an arc-flow model for instance1:
 $FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
+# variable declarations and flow conservation constraints will be created here
 
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
@@ -36,7 +37,7 @@ There are three types of calls:
  * [STMT](#STMT): `$STMT{python expression};`
  * [EXEC](#EXEC): `$EXEC{python code};`
 
-3. `$CMD[AMPL parameters]{python parameters or code};` 
+3. `$CMD[AMPL parameters]{python arguments or code};` 
 
  * [SET](#SET): `$SET[set_name]{values};`
  * [PARAM](#PARAM): `$PARAM[param_name]{values, i0=0};`
