@@ -2,12 +2,12 @@
 
 PyMPL is a python extension to the AMPL modelling language that adds new statements for evaluating python code within AMPL models.
 
-## Example
+## Examples
 
 ``vector_packing.mod``:
 
 ```ampl
-# Load a vector packing instance from a file
+# Load a vector packing instance from a file:
 $LOAD_VBP[instance1{I,D}]{"instance1.vbp", i0=1};
 
 var x{I}, >= 0;
@@ -68,6 +68,33 @@ s.t. demand{i in I}: sum{t in T} x[t, i] >= b[i];
 solve;
 display{t in T} Z[t]; # number of bins of type t used
 display sum{t in T} C[t] * Z[t]; # cost
+end;
+```
+``arcflow.mod``
+
+```ampl
+# Load a vector packing instance from a file: 
+$LOAD_VBP[instance1{I,D}]{"instance.vbp", i0=1}; 
+
+# Generate the arc_flow graph and create sets V and A for the set of vertices and arcs, respectively:
+$GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
+
+var Z, integer, >= 0; # amount of flow in the feedback arc
+var f{A}, integer, >= 0; # amount of flow in each arc
+
+# Objective:
+maximize obj: Z;
+
+# Flow conservation constraints:
+s.t. flowcon{k in V diff {'S','T'}}: 
+sum{(u,v,i) in A: v == k} f[u,v,i] - sum{(u,v,i) in A: u == k} f[u, v, i] = 0;
+s.t. flowconS: sum{(u,v,i) in A: u == 'S'} f[u,v,i] = Z;
+s.t. flowconT: sum{(u,v,i) in A: v == 'T'} f[u,v,i] = Z;
+
+# Demand constraints:
+s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= instance1_b[i];
+
+solve;
 end;
 ```
 
@@ -188,7 +215,7 @@ There are three types of calls:
   var x2, integer, >= 0, <= 3;
   ```
 
-  Note: you call use ModLag commands inside python code as follows:
+  Note: you call use PyMPL commands inside python code as follows:
    * `$CMD[...]{...};` are equivalent to `CMD["..."](...)` in python code;
    * `$CMD{...};` are equivalent to `CMD(...)` in python code.
 
@@ -473,16 +500,16 @@ There are three types of calls:
   var Z, integer, >= 0; # amount of flow in the feedback arc
   var f{A}, integer, >= 0; # amount of flow in each arc
 
-  # objective:
+  # Objective:
   maximize obj: Z;
 
-  # flow conservation constraints:
+  # Flow conservation constraints:
   s.t. flowcon{k in V diff {'S','T'}}: 
     sum{(u,v,i) in A: v == k} f[u,v,i] - sum{(u,v,i) in A: u == k} f[u, v, i] = 0;
   s.t. flowconS: sum{(u,v,i) in A: u == 'S'} f[u,v,i] = Z;
   s.t. flowconT: sum{(u,v,i) in A: v == 'T'} f[u,v,i] = Z;
 
-  # demand constraints:
+  # Demand constraints:
   s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= instance1_b[i];
 
   solve;
