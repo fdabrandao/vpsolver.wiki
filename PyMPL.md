@@ -97,7 +97,7 @@ There are three types of calls:
  * [FLOW](#FLOW): `$FLOW[zvar]{W, w, b, bounds=None}`
  * [GRAPH](#GRAPH): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
 
-**Note**: The values between `[]` are usually used to name new AMPL definitions of variables, constraints, sets, or parameters. Names starting with a `^` prefix will produce everything the are expected to except AMPL definitions with such names.
+**Note**: The values between `[]` are usually used to name new AMPL definitions of variables, constraints, sets, or parameters. Names starting with a `^` prefix will produce everything they are expected to except AMPL definitions with such names.
 
 ### Detailed description of general PyMPL statements
 
