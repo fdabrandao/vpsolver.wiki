@@ -108,8 +108,8 @@ There are three types of calls:
 
 2. `$CMD{python parameters or code};`
 
- * [STMT](#STMT): `$STMT{python expression};`
  * [EXEC](#EXEC): `$EXEC{python code};`
+ * [STMT](#STMT): `$STMT{python expression};`
 
 3. `$CMD[AMPL parameters]{python arguments or code};` 
 
@@ -143,48 +143,21 @@ There are three types of calls:
   Examples:  
   ```ampl
   ...
+  var x1, >= ${2+6}$, <= ${10*5}$;
   s.t. con1: x + y <= ${abs((2**7)/5-135)}$ * z;
   ...
   ```
   is replaced by:
   ```ampl
   ...
+  var x1, >= 8, <= 50;
   s.t. con1: x + y <= 110 * z;
   ...
   ```
-
- * <a name="STMT"></a>**STMT**: `$STMT{python expression};`
-
-  Description: is replaced by the result of `eval("python expression")`.  
-
-  Parameters:
-   * Python:
-     * valid python expression.
-
-  Creates:
-   * AMPL:
-     * is replaced by the result of evaluating the expression.
-
-  Examples:  
-
-  ```ampl
-  ...
-  $STMT{"s.t. con1: x + y <= {0} * z;".format(abs((2**7)/5-135))};
-  ...
-  ```
-
-  is replaced by:
-
-  ```ampl
-  ...
-  s.t. con1: x + y <= 110 * z;
-  ...
-  ```
-  Note: `$STMT{expression};` is equivalent to `${expression}` ([EVAL](#EVAL)).
 
  * <a name="EXEC"></a>**EXEC**: `$EXEC{python code};`
 
-  Description: evaluates`exec(code)` (i.e., runs python code).  
+  Description: executes python code.
   
   Parameters:
    * Python:
@@ -218,6 +191,38 @@ There are three types of calls:
   Note: you call use PyMPL commands inside python code as follows:
    * `$CMD[...]{...};` are equivalent to `CMD["..."](...)` in python code;
    * `$CMD{...};` are equivalent to `CMD(...)` in python code.
+
+ * <a name="STMT"></a>**STMT**: `$STMT{python expression};`
+
+  Description: is replaced by the result of `eval("python expression")`.  
+
+  Parameters:
+   * Python:
+     * valid python expression.
+
+  Creates:
+   * AMPL:
+     * is replaced by the result of evaluating the expression.
+
+  Examples:  
+
+  ```ampl
+  ...
+  $STMT{"s.t. con1: x + y <= {0} * z;".format(abs((2**7)/5-135))};
+  $EXEC{stmt = "s.t. {0}: x >= 10;".format("test")};
+  $STMT{stmt};
+  ...
+  ```
+
+  is replaced by:
+
+  ```ampl
+  ...
+  s.t. con1: x + y <= 110 * z;
+  s.t. test: x >= 10;
+  ...
+  ```
+  Note: `$STMT{expression};` is equivalent to `${expression}$` ([EVAL](#EVAL)).
 
  * <a name="SET"></a>**SET**: `$SET[set_name]{values};`
 
@@ -334,9 +339,9 @@ There are three types of calls:
    * AMPL:
      * `'constraint_name'`: constraint name.
    * Python:
-     * `left`: list of pairs (variable name, coefficient) or values;
+     * `left`: list of variable names, values, or pairs (variable name, coefficient);
      * `sign`: constraint type (">=", "=", "<=");
-     * `right`: list of pairs (variable name, coefficient) or values.
+     * `right`: list of variable names, values, or pairs (variable name, coefficient).
 
   Creates:
    * AMPL:
@@ -350,6 +355,8 @@ There are three types of calls:
   $CON[con2]{[("x1",5)],">=",[("x2",-15),("x3",-10),20]};
   $CON[con3]{-20,">=",[("x1",-5),("x2",-15),("x3",-10)]};
   $CON[con4]{-20,">=",[(-5, "x1"),("x2",-15),(-10, "x3")]};
+  $CON[con5]{[-20, "x1"],">=",[(-4, "x1"),("x2",-15),(-10, "x3")]};
+  $CON[con6]{"x1",">=",[(-4, "x1"),20,("x2",-15),(-10, "x3")]};
   ...
   ```
  
@@ -360,7 +367,10 @@ There are three types of calls:
   s.t. con2: +5*x1+15*x2+10*x3 >= 20;
   s.t. con3: +5*x1+15*x2+10*x3 >= 20;
   s.t. con4: +5*x1+15*x2+10*x3 >= 20;
+  s.t. con5: +5*x1+15*x2+10*x3 >= 20;
+  s.t. con6: +5*x1+15*x2+10*x3 >= 20;
   ``` 
+  Note: all the original constraints are just different representations of the same constraint.
 
 ### Detailed description of vector packing and arc-flow statements
 
