@@ -1,4 +1,4 @@
-# Arc-flow Vector Packing Solver (VPSolver)
+## Arc-flow Vector Packing Solver (VPSolver)
 
 Copyright (C) 2013-2015, Filipe Brandão  
 Faculdade de Ciencias, Universidade do Porto  
