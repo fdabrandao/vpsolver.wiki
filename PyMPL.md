@@ -334,9 +334,9 @@ There are three types of calls:
    * AMPL:
      * `'constraint_name'`: constraint name.
    * Python:
-     * `lincomb`: list of pairs (variable name, coefficient);
+     * `left`: list of pairs (variable name, coefficient) or values;
      * `sign`: constraint type (">=", "=", "<=");
-     * `rhs`: right-hand-side value.
+     * `right`: list of pairs (variable name, coefficient) or values.
 
   Creates:
    * AMPL:
@@ -346,15 +346,21 @@ There are three types of calls:
 
   ```ampl
   ...
-  $CON[xyz]{[("x1",5),("x2",15),("x3",10)],">=",20};
+  $CON[con1]{[("x1",5),("x2",15),("x3",10)],">=",20};
+  $CON[con2]{[("x1",5)],">=",[("x2",-15),("x3",-10),20]};
+  $CON[con3]{-20,">=",[("x1",-5),("x2",-15),("x3",-10)]};
+  $CON[con4]{-20,">=",[(-5, "x1"),("x2",-15),(-10, "x3")]};
   ...
   ```
  
   is replaced by:
 
   ```ampl
-  s.t. xyz: +5*x1+15*x2+10*x3 >= 20;
-  ```
+  s.t. con1: +5*x1+15*x2+10*x3 >= 20;
+  s.t. con2: +5*x1+15*x2+10*x3 >= 20;
+  s.t. con3: +5*x1+15*x2+10*x3 >= 20;
+  s.t. con4: +5*x1+15*x2+10*x3 >= 20;
+  ``` 
 
 ### Detailed description of vector packing and arc-flow statements
 
