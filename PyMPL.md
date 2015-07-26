@@ -129,7 +129,7 @@ There are three types of calls:
 ### Detailed description of general PyMPL statements
 
 #### EVAL
- * <a name="EVAL"></a>**EVAL**: `${python expression}$`
+  Usage: `${python expression}$`
 
   Description: is replaced by the result of `eval("python expression")`.  
 
@@ -156,7 +156,8 @@ There are three types of calls:
   ...
   ```
 
- * <a name="EXEC"></a>**EXEC**: `$EXEC{python code};`
+#### EXEC
+  Usage: `$EXEC{python code};`
 
   Description: executes python code.
   
