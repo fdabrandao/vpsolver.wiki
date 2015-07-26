@@ -102,9 +102,9 @@ end;
 
 There are three types of calls:
 
-1. `${python code}`
+1. `${python code}$`
  
- * [EVAL](#EVAL): `${python expression}`
+ * [EVAL](#EVAL): `${python expression}$`
 
 2. `$CMD{python parameters or code};`
 
@@ -128,7 +128,7 @@ There are three types of calls:
 
 ### Detailed description of general PyMPL statements
 
- * <a name="EVAL"></a>**EVAL**: `${python expression}`
+ * <a name="EVAL"></a>**EVAL**: `${python expression}$`
 
   Description: is replaced by the result of `eval("python expression")`.  
 
@@ -143,7 +143,7 @@ There are three types of calls:
   Examples:  
   ```ampl
   ...
-  s.t. con1: x + y <= ${abs((2**7)/5-135)} * z;
+  s.t. con1: x + y <= ${abs((2**7)/5-135)}$ * z;
   ...
   ```
   is replaced by:
