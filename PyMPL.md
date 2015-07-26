@@ -118,13 +118,13 @@ There are three types of calls:
  * [VAR](#VAR): `$VAR[var_name]{typ="", lb=None, ub=None};`
  * [CON](#CON): `$CON[constraint_name]{lincomb, sign, rhs};`
 
-4. Additional statements for arc-flow models and vector packing
+4. Additional statements for arc-flow models and vector packing:
 
- * [LOAD_VBP](#LOAD_VBP): `$LOAD_VBP[name]{fname, i0=0, d0=0}`
- * [FLOW](#FLOW): `$FLOW[zvar]{W, w, b, bounds=None}`
- * [GRAPH](#GRAPH): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
+ * [LOAD_VBP](#LOAD_VBP): `$LOAD_VBP[name]{fname, i0=0, d0=0};`
+ * [FLOW](#FLOW): `$FLOW[zvar]{W, w, b, bounds=None};`
+ * [GRAPH](#GRAPH): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
 
-**Note**: The values between `[]` are usually used to name new AMPL definitions of variables, constraints, sets, or parameters. Names starting with a `^` prefix will produce everything they are expected to except AMPL definitions with such names.
+**Note**: The values between `[]` are usually used to name new AMPL variables, constraints, sets, or parameters. Names starting with a `^` indicate that the corresponding AMPL element should not be defined by the command. This prefix is useful when the corresponding AMPL element was declared previously and we do not want to declared it again.
 
 ### Detailed description of general PyMPL statements
 
@@ -335,7 +335,7 @@ There are three types of calls:
      * `'constraint_name'`: constraint name.
    * Python:
      * `lincomb`: list of pairs (variable name, coefficient);
-     * `sign`: constraint type (">=", "==", "<=");
+     * `sign`: constraint type (">=", "=", "<=");
      * `rhs`: right-hand-side value.
 
   Creates:
@@ -358,7 +358,7 @@ There are three types of calls:
 
 ### Detailed description of vector packing and arc-flow statements
 
- * <a name="LOAD_VBP"></a>**LOAD_VBP**: `$LOAD_VBP[name]{fname, i0=0, d0=0}`
+ * <a name="LOAD_VBP"></a>**LOAD_VBP**: `$LOAD_VBP[name]{fname, i0=0, d0=0};`
 
   Description: loads vector packing instances.
 
@@ -421,7 +421,7 @@ There are three types of calls:
   param instance1_w{I,D}; # item weights
   ```
 
- * <a name="FLOW"></a>**FLOW**: `$FLOW[zvar_name]{W, w, b, bounds=None}`
+ * <a name="FLOW"></a>**FLOW**: `$FLOW[zvar_name]{W, w, b, bounds=None};`
 
   Description: generates arc-flow models for vector packing instances.
   
@@ -469,7 +469,7 @@ There are three types of calls:
   end;
   ```
 
- * <a name="GRAPH"></a>**GRAPH**: `$GRAPH[V_name, A_name]{W, w, labels, bounds=None}`
+ * <a name="GRAPH"></a>**GRAPH**: `$GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
 
   Description: generates arc-flow graphs for vector packing instances.  
 
