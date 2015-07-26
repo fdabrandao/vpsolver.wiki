@@ -116,7 +116,7 @@ There are three types of calls:
  * [SET](#SET): `$SET[set_name]{values};`
  * [PARAM](#PARAM): `$PARAM[param_name]{values, i0=0};`
  * [VAR](#VAR): `$VAR[var_name]{typ="", lb=None, ub=None};`
- * [CON](#CON): `$CON[constraint_name]{lincomb, sign, rhs};`
+ * [CON](#CON): `$CON[constraint_name]{left, sign, right};`
 
 4. Additional statements for arc-flow models and vector packing:
 
@@ -331,7 +331,7 @@ There are three types of calls:
   var z, <= 110;
   ```
 
- * <a name="CON"></a>**CON**: `$CON[constraint_name]{lincomb, sign, rhs};`
+ * <a name="CON"></a>**CON**: `$CON[constraint_name]{left, sign, right};`
 
   Description: creates AMPL constraints.
 
