@@ -52,6 +52,7 @@ $ bash compile.sh
 With the python interface: 
 
 ```bash
+$ bash compile.sh
 $ sudo pip install -r requirements.txt
 $ sudo pip install . --upgrade
 ```
