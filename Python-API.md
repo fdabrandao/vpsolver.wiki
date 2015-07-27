@@ -25,8 +25,7 @@ b = [9, 5, 91, 18, 11, 64]
 
 # Solve a vector packing instance:
 obj, sol = vbpsolver.solve(
-    W, w, b, verbose
-=False, script="vpsolver_glpk.sh"
+    W, w, b, verbose=False, script="vpsolver_glpk.sh"
 )
 print "obj:", obj
 print "sol:", sol
@@ -71,26 +70,85 @@ How to use:
 
 * `obj, lst_sol = mvbpsolver.solve(Ws, Cs, Qs, ws, b, verbose=False, script="vpsolver_glpk.sh")`
     * Important arguments:
-      * `Ws`: Bin capacities;
-      * `Cs`: Bin costs;
-      * `Qs`: Number of bins available;
-      * `ws`: Item weights;
-      * `b`: Item demands;
-      * `script`: VPSolver script that will be used to solve the model.
+        * `Ws`: Bin capacities;
+        * `Cs`: Bin costs;
+        * `Qs`: Number of bins available;
+        * `ws`: Item weights;
+        * `b`: Item demands;
+        * `script`: VPSolver script that will be used to solve the model.
     * Returns:
-      * `obj`: objective value;
-      * `lst_sol`: a list with solutions for each bin.
+        * `obj`: objective value;
+        * `lst_sol`: a list with solutions for each bin.
 
 * `mvbpsolver.print_solution(obj, lst_sol)`
     * Important arguments:
-      * `obj`: objective value
-      * `sol`: solution
+        * `obj`: objective value
+        * `sol`: solution
     * Outputs:
-      * The solution formatted.
+        * The solution formatted.
 
 Examples: [example_mvbp.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_mvbp.py) and [example_vsbpp.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_vsbpp.py).
 
 ## Mid-level API
+
+Example:
+
+```python
+from pyvpsolver import VPSolver, VBP, AFG, MPS, LP
+from pyvpsolver.solvers import vbpsolver
+
+# Create a vector packing instance:
+instance = VBP(
+    [5180], # bin capacity
+    [1120, 1250, 520, 1066, 1000, 1150], # item weights
+    [9, 5, 91, 18, 11, 64], # item demands
+    verbose=False
+)
+
+# Create an arc-flow graph for the instance:
+afg = AFG(instanceA, verbose=False)
+
+# Create .mps model for the graph:
+mps_model = MPS(afg, verbose=False)
+
+# Solve the model an extract the solution:
+out, sol = VPSolver.script("vpsolver_glpk.sh", mps_model, verbose=True)
+
+# Print the solution:
+vbpsolver.print_solution(obj, sol)
+``` 
+
+How to import:
+
+* `from pyvpsolver import VPSolver, VBP, AFG, MPS, LP`.
+
+Objects:
+
+* `VBP` objects: `VBP(W, w, b, verbose=None)`
+    * Important arguments:
+        * `W`: Bin capacity;
+        * `w`: Item weights;
+        * `b`: Item demands.      
+
+* `AFG` objects: `AFG(instance, verbose=None)`
+    * Important arguments:
+        * `instance`: a `VBP` object.
+    * Creates:
+        * an arc-flow graph for the vector packing instance.
+
+* `MPS` objects: `MPS(graph, verbose=None)`
+    * Important arguments:
+        * `graph`: an `AFG` object.
+    * Creates:
+        * an MPS model.
+
+* `LP` objects: `LP(graph, verbose=None)`
+    * Important arguments:
+        * `graph`: an `AFG` object.
+    * Creates:
+        * a LP model.
+
+Examples: [example.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example.py).
 
 ## Low-level API
 
