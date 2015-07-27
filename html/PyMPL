@@ -88,8 +88,8 @@ Costs <span class="pl-k">=</span> [<span class="pl-c1">100</span>, <span class="
 
 <span class="pl-c"># Item weights:</span>
 ws <span class="pl-k">=</span> [[<span class="pl-c1">10</span>], [<span class="pl-c1">14</span>], [<span class="pl-c1">17</span>], [<span class="pl-c1">19</span>], [<span class="pl-c1">24</span>], [<span class="pl-c1">29</span>], [<span class="pl-c1">32</span>], [<span class="pl-c1">33</span>], [<span class="pl-c1">36</span>],
-      [<span class="pl-c1">38</span>], [<span class="pl-c1">40</span>], [<span class="pl-c1">50</span>], [<span class="pl-c1">54</span>], [<span class="pl-c1">55</span>], [<span class="pl-c1">63</span>], [<span class="pl-c1">66</span>], [<span class="pl-c1">71</span>], [<span class="pl-c1">77</span>],
-      [<span class="pl-c1">79</span>], [<span class="pl-c1">83</span>], [<span class="pl-c1">92</span>], [<span class="pl-c1">95</span>], [<span class="pl-c1">99</span>]]
+    [<span class="pl-c1">38</span>], [<span class="pl-c1">40</span>], [<span class="pl-c1">50</span>], [<span class="pl-c1">54</span>], [<span class="pl-c1">55</span>], [<span class="pl-c1">63</span>], [<span class="pl-c1">66</span>], [<span class="pl-c1">71</span>], [<span class="pl-c1">77</span>],
+    [<span class="pl-c1">79</span>], [<span class="pl-c1">83</span>], [<span class="pl-c1">92</span>], [<span class="pl-c1">95</span>], [<span class="pl-c1">99</span>]]
 
 <span class="pl-c"># Item demands:</span>
 b <span class="pl-k">=</span> [<span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>]
@@ -156,7 +156,7 @@ s.t. demand{k <span class="pl-k">in</span> I}<span class="pl-k">:</span> <span c
 
 <ul>
 <li>
-<a href="#EVAL">EVAL</a>: <code>${python expression}$</code>
+<a href="#eval">EVAL</a>: <code>${python expression}$</code>
 </li>
 </ul>
 </li>
@@ -165,10 +165,10 @@ s.t. demand{k <span class="pl-k">in</span> I}<span class="pl-k">:</span> <span c
 
 <ul>
 <li>
-<a href="#EXEC">EXEC</a>: <code>$EXEC{python code};</code>
+<a href="#exec">EXEC</a>: <code>$EXEC{python code};</code>
 </li>
 <li>
-<a href="#STMT">STMT</a>: <code>$STMT{python expression};</code>
+<a href="#stmt">STMT</a>: <code>$STMT{python expression};</code>
 </li>
 </ul>
 </li>
@@ -177,16 +177,16 @@ s.t. demand{k <span class="pl-k">in</span> I}<span class="pl-k">:</span> <span c
 
 <ul>
 <li>
-<a href="#SET">SET</a>: <code>$SET[set_name]{values};</code>
+<a href="#set">SET</a>: <code>$SET[set_name]{values};</code>
 </li>
 <li>
-<a href="#PARAM">PARAM</a>: <code>$PARAM[param_name]{values, i0=0};</code>
+<a href="#param">PARAM</a>: <code>$PARAM[param_name]{values, i0=0};</code>
 </li>
 <li>
-<a href="#VAR">VAR</a>: <code>$VAR[var_name]{typ="", lb=None, ub=None};</code>
+<a href="#var">VAR</a>: <code>$VAR[var_name]{typ="", lb=None, ub=None};</code>
 </li>
 <li>
-<a href="#CON">CON</a>: <code>$CON[constraint_name]{left, sign, right};</code>
+<a href="#con">CON</a>: <code>$CON[constraint_name]{left, sign, right};</code>
 </li>
 </ul>
 </li>
@@ -195,13 +195,13 @@ s.t. demand{k <span class="pl-k">in</span> I}<span class="pl-k">:</span> <span c
 
 <ul>
 <li>
-<a href="#LOAD_VBP">LOAD_VBP</a>: <code>$LOAD_VBP[name]{fname, i0=0, d0=0};</code>
+<a href="#load_vbp">LOAD_VBP</a>: <code>$LOAD_VBP[name]{fname, i0=0, d0=0};</code>
 </li>
 <li>
-<a href="#FLOW">FLOW</a>: <code>$FLOW[zvar]{W, w, b, bounds=None};</code>
+<a href="#flow">FLOW</a>: <code>$FLOW[zvar]{W, w, b, bounds=None};</code>
 </li>
 <li>
-<a href="#GRAPH">GRAPH</a>: <code>$GRAPH[V_name, A_name]{W, w, labels, bounds=None};</code>
+<a href="#graph">GRAPH</a>: <code>$GRAPH[V_name, A_name]{W, w, labels, bounds=None};</code>
 </li>
 </ul>
 </li>
@@ -212,9 +212,10 @@ s.t. demand{k <span class="pl-k">in</span> I}<span class="pl-k">:</span> <span c
 <h3>
 <a id="user-content-detailed-description-of-general-pympl-statements" class="anchor" href="#detailed-description-of-general-pympl-statements" aria-hidden="true"><span class="octicon octicon-link"></span></a>Detailed description of general PyMPL statements</h3>
 
-<ul>
-<li>
-<p><a name="user-content-EVAL"></a><strong>EVAL</strong>: <code>${python expression}$</code></p>
+<h4>
+<a id="user-content-eval" class="anchor" href="#eval" aria-hidden="true"><span class="octicon octicon-link"></span></a>EVAL</h4>
+
+<p>Usage: <code>${python expression}$</code></p>
 
 <p>Description: is replaced by the result of <code>eval("python expression")</code>.  </p>
 
@@ -253,9 +254,11 @@ s.t. con1<span class="pl-k">:</span> x <span class="pl-k">+</span> y <span class
 <span class="pl-k">var</span> x1, <span class="pl-k">&gt;=</span> <span class="pl-c1">8</span>, <span class="pl-k">&lt;=</span> <span class="pl-c1">50</span>;
 s.t. con1<span class="pl-k">:</span> x <span class="pl-k">+</span> y <span class="pl-k">&lt;=</span> <span class="pl-c1">110</span> <span class="pl-k">*</span> z;
 <span class="pl-k">..</span>.</pre></div>
-</li>
-<li>
-<p><a name="user-content-EXEC"></a><strong>EXEC</strong>: <code>$EXEC{python code};</code></p>
+
+<h4>
+<a id="user-content-exec" class="anchor" href="#exec" aria-hidden="true"><span class="octicon octicon-link"></span></a>EXEC</h4>
+
+<p>Usage: <code>$EXEC{python code};</code></p>
 
 <p>Description: executes python code.</p>
 
@@ -310,9 +313,11 @@ $EXEC{
 <li>
 <code>$CMD{...};</code> are equivalent to <code>CMD(...)</code> in python code.</li>
 </ul>
-</li>
-<li>
-<p><a name="user-content-STMT"></a><strong>STMT</strong>: <code>$STMT{python expression};</code></p>
+
+<h4>
+<a id="user-content-stmt" class="anchor" href="#stmt" aria-hidden="true"><span class="octicon octicon-link"></span></a>STMT</h4>
+
+<p>Usage: <code>$STMT{python expression};</code></p>
 
 <p>Description: is replaced by the result of <code>eval("python expression")</code>.  </p>
 
@@ -353,10 +358,12 @@ s.t. con1<span class="pl-k">:</span> x <span class="pl-k">+</span> y <span class
 s.t. test<span class="pl-k">:</span> x <span class="pl-k">&gt;=</span> <span class="pl-c1">10</span>;
 <span class="pl-k">..</span>.</pre></div>
 
-<p>Note: <code>$STMT{expression};</code> is equivalent to <code>${expression}$</code> (<a href="#EVAL">EVAL</a>).</p>
-</li>
-<li>
-<p><a name="user-content-SET"></a><strong>SET</strong>: <code>$SET[set_name]{values};</code></p>
+<p>Note: <code>$STMT{expression};</code> is equivalent to <code>${expression}$</code> (<a href="#eval">EVAL</a>).</p>
+
+<h4>
+<a id="user-content-set" class="anchor" href="#set" aria-hidden="true"><span class="octicon octicon-link"></span></a>SET</h4>
+
+<p>Usage: <code>$SET[set_name]{values};</code></p>
 
 <p>Description: creates an AMPL sets.</p>
 
@@ -410,9 +417,11 @@ $<span class="pl-k">SET</span>[B]{zip(range(<span class="pl-c1">5</span>),range(
 <span class="pl-k">set</span> B <span class="pl-k">:=</span> {(<span class="pl-c1">0</span>,<span class="pl-c1">0</span>),(<span class="pl-c1">1</span>,<span class="pl-c1">1</span>),(<span class="pl-c1">2</span>,<span class="pl-c1">2</span>),(<span class="pl-c1">3</span>,<span class="pl-c1">3</span>),(<span class="pl-c1">4</span>,<span class="pl-c1">4</span>)};</pre></div>
 
 <p>Note: Is is possible to call external functions (i.e., <code>$SET[X]{some_function(...)}</code>) that return the set.</p>
-</li>
-<li>
-<p><a name="user-content-PARAM"></a><strong>PARAM</strong>: <code>$PARAM[param_name]{values, i0=0};</code></p>
+
+<h4>
+<a id="user-content-param" class="anchor" href="#param" aria-hidden="true"><span class="octicon octicon-link"></span></a>PARAM</h4>
+
+<p>Usage: <code>$PARAM[param_name]{values, i0=0};</code></p>
 
 <p>Description: creates AMPL parameters.</p>
 
@@ -474,9 +483,11 @@ $<span class="pl-k">PARAM</span>[L1]{[<span class="pl-c1">1</span>,<span class="
 <span class="pl-k">param</span> L1 <span class="pl-k">:=</span> [<span class="pl-c1">1</span>]<span class="pl-c1">1</span>[<span class="pl-c1">2</span>]<span class="pl-c1">2</span>[<span class="pl-c1">3</span>]<span class="pl-c1">3</span>;</pre></div>
 
 <p>Note: Is is possible to call external functions (i.e., <code>$PARAM[X]{some_function(...)}</code>) that return the parameter.</p>
-</li>
-<li>
-<p><a name="user-content-VAR"></a><strong>VAR</strong>: <code>$VAR[var_name]{typ="", lb=None, ub=None};</code></p>
+
+<h4>
+<a id="user-content-var" class="anchor" href="#var" aria-hidden="true"><span class="octicon octicon-link"></span></a>VAR</h4>
+
+<p>Usage: <code>$VAR[var_name]{typ="", lb=None, ub=None};</code></p>
 
 <p>Description: creates AMPL variables.</p>
 
@@ -527,9 +538,11 @@ $<span class="pl-k">VAR</span>[z]{ub<span class="pl-k">=abs</span>((<span class=
 <div class="highlight highlight-ampl"><pre><span class="pl-k">var</span> x, <span class="pl-k">integer</span>, <span class="pl-k">&gt;=</span> <span class="pl-c1">0</span>, <span class="pl-k">&lt;=</span> <span class="pl-c1">10</span>;
 <span class="pl-k">var</span> y, <span class="pl-k">binary</span>; 
 <span class="pl-k">var</span> z, <span class="pl-k">&lt;=</span> <span class="pl-c1">110</span>;</pre></div>
-</li>
-<li>
-<p><a name="user-content-CON"></a><strong>CON</strong>: <code>$CON[constraint_name]{left, sign, right};</code></p>
+
+<h4>
+<a id="user-content-con" class="anchor" href="#con" aria-hidden="true"><span class="octicon octicon-link"></span></a>CON</h4>
+
+<p>Usage: <code>$CON[constraint_name]{left, sign, right};</code></p>
 
 <p>Description: creates AMPL constraints.</p>
 
@@ -588,15 +601,14 @@ s.t. con5<span class="pl-k">:</span> <span class="pl-k">+</span><span class="pl-
 s.t. con6<span class="pl-k">:</span> <span class="pl-k">+</span><span class="pl-c1">5</span><span class="pl-k">*</span>x1<span class="pl-k">+</span><span class="pl-c1">15</span><span class="pl-k">*</span>x2<span class="pl-k">+</span><span class="pl-c1">10</span><span class="pl-k">*</span>x3 <span class="pl-k">&gt;=</span> <span class="pl-c1">20</span>;</pre></div>
 
 <p>Note: all the original constraints are just different representations of the same constraint.</p>
-</li>
-</ul>
 
 <h3>
 <a id="user-content-detailed-description-of-vector-packing-and-arc-flow-statements" class="anchor" href="#detailed-description-of-vector-packing-and-arc-flow-statements" aria-hidden="true"><span class="octicon octicon-link"></span></a>Detailed description of vector packing and arc-flow statements</h3>
 
-<ul>
-<li>
-<p><a name="user-content-LOAD_VBP"></a><strong>LOAD_VBP</strong>: <code>$LOAD_VBP[name]{fname, i0=0, d0=0};</code></p>
+<h4>
+<a id="user-content-load_vbp" class="anchor" href="#load_vbp" aria-hidden="true"><span class="octicon octicon-link"></span></a>LOAD_VBP</h4>
+
+<p>Usage: <code>$LOAD_VBP[name]{fname, i0=0, d0=0};</code></p>
 
 <p>Description: loads vector packing instances.</p>
 
@@ -688,9 +700,11 @@ $LOAD_VBP[instance{I,D}]{<span class="pl-s"><span class="pl-pds">"</span>instanc
 <span class="pl-k">param</span> instance1_W{D};   <span class="pl-c"># bin capacity</span>
 <span class="pl-k">param</span> instance1_b{I};   <span class="pl-c"># item demands</span>
 <span class="pl-k">param</span> instance1_w{I,D}; <span class="pl-c"># item weights</span></pre></div>
-</li>
-<li>
-<p><a name="user-content-FLOW"></a><strong>FLOW</strong>: <code>$FLOW[zvar_name]{W, w, b, bounds=None};</code></p>
+
+<h4>
+<a id="user-content-flow" class="anchor" href="#flow" aria-hidden="true"><span class="octicon octicon-link"></span></a>FLOW</h4>
+
+<p>Usage: <code>$FLOW[zvar_name]{W, w, b, bounds=None};</code></p>
 
 <p>Description: generates arc-flow models for vector packing instances.</p>
 
@@ -761,9 +775,11 @@ s.t. demand{i <span class="pl-k">in</span> I}<span class="pl-k">:</span> x[i] <s
 
 <span class="pl-k">solve</span>;
 <span class="pl-k">end</span>;</pre></div>
-</li>
-<li>
-<p><a name="user-content-GRAPH"></a><strong>GRAPH</strong>: <code>$GRAPH[V_name, A_name]{W, w, labels, bounds=None};</code></p>
+
+<h4>
+<a id="user-content-graph" class="anchor" href="#graph" aria-hidden="true"><span class="octicon octicon-link"></span></a>GRAPH</h4>
+
+<p>Usage: <code>$GRAPH[V_name, A_name]{W, w, labels, bounds=None};</code></p>
 
 <p>Description: generates arc-flow graphs for vector packing instances.  </p>
 
@@ -841,8 +857,6 @@ s.t. demand{k <span class="pl-k">in</span> I}<span class="pl-k">:</span> <span c
 <span class="pl-k">end</span>;</pre></div>
 
 <p>Note: the source vertex is <code>'S'</code>, the target is <code>'T'</code>, and loss arcs are labeled with <code>'LOSS'</code>.</p>
-</li>
-</ul>
 
 <hr>
 
