@@ -104,25 +104,25 @@ There are three types of calls:
 
 1. `${python code}$`
  
- * [EVAL](#eval): `${python expression}$`
+  * [EVAL](#eval): `${python expression}$`
 
 2. `$CMD{python parameters or code};`
 
- * [EXEC](#exec): `$EXEC{python code};`
- * [STMT](#stmt): `$STMT{python expression};`
+  * [EXEC](#exec): `$EXEC{python code};`
+  * [STMT](#stmt): `$STMT{python expression};`
 
 3. `$CMD[AMPL parameters]{python arguments or code};` 
 
- * [SET](#set): `$SET[set_name]{values};`
- * [PARAM](#param): `$PARAM[param_name]{values, i0=0};`
- * [VAR](#var): `$VAR[var_name]{typ="", lb=None, ub=None};`
- * [CON](#con): `$CON[constraint_name]{left, sign, right};`
+  * [SET](#set): `$SET[set_name]{values};`
+  * [PARAM](#param): `$PARAM[param_name]{values, i0=0};`
+  * [VAR](#var): `$VAR[var_name]{typ="", lb=None, ub=None};`
+  * [CON](#con): `$CON[constraint_name]{left, sign, right};`
 
 4. Additional statements for arc-flow models and vector packing:
 
- * [LOAD_VBP](#load_vbp): `$LOAD_VBP[name]{fname, i0=0, d0=0};`
- * [FLOW](#flow): `$FLOW[zvar]{W, w, b, bounds=None};`
- * [GRAPH](#graph): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+  * [LOAD_VBP](#load_vbp): `$LOAD_VBP[name]{fname, i0=0, d0=0};`
+  * [FLOW](#flow): `$FLOW[zvar]{W, w, b, bounds=None};`
+  * [GRAPH](#graph): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
 
 **Note**: The values between `[]` are usually used to name new AMPL variables, constraints, sets, or parameters. Names starting with a `^` indicate that the corresponding AMPL element should not be defined by the command. This prefix is useful when the corresponding AMPL element was declared previously and we do not want to declared it again.
 
@@ -134,12 +134,14 @@ Usage: `${python expression}$`
 Description: is replaced by the result of `eval("python expression")`.  
 
 Parameters:
- * Python:
-   * valid python expression.
+
+  * Python:
+    * valid python expression.
 
 Creates:
- * AMPL:
-   * is replaced by the result of evaluating the expression.
+
+  * AMPL:
+    * is replaced by the result of evaluating the expression.
 
 Examples:  
 ```ampl
@@ -162,14 +164,16 @@ Usage: `$EXEC{python code};`
 Description: executes python code.
 
 Parameters:
- * Python:
-   * valid python code.
+
+  * Python:
+    * valid python code.
 
 Creates:
- * AMPL:
-   * May create anything that results from calls to PyMPL commands.
- * Python:
-   * May create new python variables/functions/etc. that can be used in the following statements.
+
+  * AMPL:
+    * May create anything that results from calls to PyMPL commands.
+  * Python:
+    * May create new python variables/functions/etc. that can be used in the following statements.
 
 Examples:  
 
@@ -191,8 +195,8 @@ var x2, integer, >= 0, <= 3;
 ```
 
 Note: you call use PyMPL commands inside python code as follows:
- * `$CMD[...]{...};` are equivalent to `CMD["..."](...)` in python code;
- * `$CMD{...};` are equivalent to `CMD(...)` in python code.
+  * `$CMD[...]{...};` are equivalent to `CMD["..."](...)` in python code;
+  * `$CMD{...};` are equivalent to `CMD(...)` in python code.
 
 #### STMT
 Usage: `$STMT{python expression};`
@@ -200,12 +204,14 @@ Usage: `$STMT{python expression};`
 Description: is replaced by the result of `eval("python expression")`.  
 
 Parameters:
- * Python:
-   * valid python expression.
+
+  * Python:
+    * valid python expression.
 
 Creates:
- * AMPL:
-   * is replaced by the result of evaluating the expression.
+
+  * AMPL:
+    * is replaced by the result of evaluating the expression.
 
 Examples:  
 
@@ -233,16 +239,18 @@ Usage: `$SET[set_name]{values};`
 Description: creates an AMPL sets.
 
 Parameters:
- * AMPL:
-   * `'set_name'`: set name.
- * Python:
-   * `values`: list of values.
+
+  * AMPL:
+    * `'set_name'`: set name.
+  * Python:
+    * `values`: list of values.
 
 Creates:
- * AMPL:
-   * a set named `'set_name'`.
- * Python:
-   * `_set['set_name']`: list of values.
+
+  * AMPL:
+    * a set named `'set_name'`.
+  * Python:
+    * `_set['set_name']`: list of values.
 
 Examples:  
 
@@ -267,17 +275,19 @@ Usage: `$PARAM[param_name]{values, i0=0};`
 Description: creates AMPL parameters.
 
 Parameters:
- * AMPL:
-   * `'param_name'`: parameter name.
- * Python:
-   * `values`: dictionary of key:value pairs or a list of values;
-   * `i0`: initial index if `values` is a list of values.
+
+  * AMPL:
+    * `'param_name'`: parameter name.
+  * Python:
+    * `values`: dictionary of key:value pairs or a list of values;
+    * `i0`: initial index if `values` is a list of values.
 
 Creates:
- * AMPL:
-   * a parameter named `'param_name'`.
- * Python:
-   * `_param['param_name']`: dictionary with the parameter data.
+
+  * AMPL:
+    * a parameter named `'param_name'`.
+  * Python:
+    * `_param['param_name']`: dictionary with the parameter data.
 
 Examples:  
 
@@ -308,16 +318,18 @@ Usage: `$VAR[var_name]{typ="", lb=None, ub=None};`
 Description: creates AMPL variables.
 
 Parameters:
- * AMPL:
-   * `'var_name'`: variable name.
- * Python:
-   * `typ`: variable type (e.g., "integer");
-   * `lb`: variable lower bound;
-   * `ub`: variable upper bound.
+
+  * AMPL:
+    * `'var_name'`: variable name.
+  * Python:
+    * `typ`: variable type (e.g., "integer");
+    * `lb`: variable lower bound;
+    * `ub`: variable upper bound.
 
 Creates:
- * AMPL:
-   * creates a variable named `'var_name'`.
+
+  * AMPL:
+    * creates a variable named `'var_name'`.
 
 Examples:  
 
@@ -343,16 +355,18 @@ Usage: `$CON[constraint_name]{left, sign, right};`
 Description: creates AMPL constraints.
 
 Parameters:
- * AMPL:
-   * `'constraint_name'`: constraint name.
- * Python:
-   * `left`: list of variable names, values, or pairs (variable name, coefficient);
-   * `sign`: constraint type (">=", "=", "<=");
-   * `right`: list of variable names, values, or pairs (variable name, coefficient).
+
+  * AMPL:
+    * `'constraint_name'`: constraint name.
+  * Python:
+    * `left`: list of variable names, values, or pairs (variable name, coefficient);
+    * `sign`: constraint type (">=", "=", "<=");
+    * `right`: list of variable names, values, or pairs (variable name, coefficient).
 
 Creates:
- * AMPL:
-   * a constraint named `'constraint_name'`.
+
+  * AMPL:
+    * a constraint named `'constraint_name'`.
 
 Examples:
 
@@ -387,28 +401,30 @@ Usage: `$LOAD_VBP[name]{fname, i0=0, d0=0};`
 Description: loads vector packing instances.
 
 Parameters:
- * AMPL:
-   * Option 1: `'name'` -> symbolic name for the instance;
-   * Option 2: `'name{Iname}'` -> symbolic name for the instance and for the index set;
-   * Option 3: `'name{Iname, Dname}'` -> symbolic name for the instance, for the index set and for the dimension set;
- * Python:
-   * `fname`: file name;
-   * `i0`: initial index for items (default 0);
-   * `d0`: initial index for dimensions (default 0);
+
+  * AMPL:
+    * Option 1: `'name'` -> symbolic name for the instance;
+    * Option 2: `'name{Iname}'` -> symbolic name for the instance and for the index set;
+    * Option 3: `'name{Iname, Dname}'` -> symbolic name for the instance, for the index set and for the dimension set;
+  * Python:
+    * `fname`: file name;
+    * `i0`: initial index for items (default 0);
+    * `d0`: initial index for dimensions (default 0);
 
 Creates:
- * AMPL:
-   * `param name_m`: number of different item types;
-   * `param name_n`: total number of items;
-   * `param name_p`: number of dimensions;
-   * `param name_W`: bin capacity;
-   * `param name_b`: item demands;
-   * `param name_w`: item weights;
-   * `set name_I`: index set for items (if no other name was specified);
-   * `set name_D`: index set for dimensions (if no other name was specified).
- * Python:
-   * `_set['set_name']` lists for each set;
-   * `_param['param_name']` dictionaries for each param;
+
+  * AMPL:
+    * `param name_m`: number of different item types;
+    * `param name_n`: total number of items;
+    * `param name_p`: number of dimensions;
+    * `param name_W`: bin capacity;
+    * `param name_b`: item demands;
+    * `param name_w`: item weights;
+    * `set name_I`: index set for items (if no other name was specified);
+    * `set name_D`: index set for dimensions (if no other name was specified).
+  * Python:
+    * `_set['set_name']` lists for each set;
+    * `_param['param_name']` dictionaries for each param;
 
 Examples:
 
@@ -451,20 +467,22 @@ Usage: `$FLOW[zvar_name]{W, w, b, bounds=None};`
 Description: generates arc-flow models for vector packing instances.
 
 Parameters:
- * AMPL:
-   * `zvar_name`: variable name for the amount of flow in the feedback arc (which corresponds to the number of bins used);
- * Python:
-   * `W`: bin capacity;
-   * `w`: item weights;
-   * `b`: item demands (may include strings with variable names if the demand is not fixed);
-   * `bounds`: maximum demand for each item.  
+
+  * AMPL:
+    * `zvar_name`: variable name for the amount of flow in the feedback arc (which corresponds to the number of bins used);
+  * Python:
+    * `W`: bin capacity;
+    * `w`: item weights;
+    * `b`: item demands (may include strings with variable names if the demand is not fixed);
+    * `bounds`: maximum demand for each item.  
 
 Creates:
- * AMPL:
-   * an arc-flow model for the vector packing instance (variables and constraints);
-   * a variable `'zvar_name'` for the amount of flow in the feedback arc.
- * Python:
-   * stores information for solution extraction.
+
+  * AMPL:
+    * an arc-flow model for the vector packing instance (variables and constraints);
+    * a variable `'zvar_name'` for the amount of flow in the feedback arc.
+  * Python:
+    * stores information for solution extraction.
 
 Examples:
 
@@ -500,22 +518,24 @@ Usage: `$GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
 Description: generates arc-flow graphs for vector packing instances.  
 
 Parameters:
- * AMPL:
-   * `V_name`: name for the set of vertices;
-   * `A_name`: name for the set of arcs.
- * Python:
-   * `W`: bin capacity;
-   * `w`: item weights;
-   * `labels`: item labels ;
-   * `bounds`: maximum demand for each item.
+
+  * AMPL:
+    * `V_name`: name for the set of vertices;
+    * `A_name`: name for the set of arcs.
+  * Python:
+    * `W`: bin capacity;
+    * `w`: item weights;
+    * `labels`: item labels ;
+    * `bounds`: maximum demand for each item.
 
 Creates:
- * AMPL:
-   * `set 'V_name'`: set of vertices;
-   * `set 'A_name'`: set of arcs.
- * Python:
-   * `_sets['V_name']`: set of vertices;
-   * `_sets['A_name']`: set of arcs;
+
+  * AMPL:
+    * `set 'V_name'`: set of vertices;
+    * `set 'A_name'`: set of arcs.
+  * Python:
+    * `_sets['V_name']`: set of vertices;
+    * `_sets['A_name']`: set of arcs;
 
 Examples:
 
