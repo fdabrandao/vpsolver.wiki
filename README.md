@@ -15,8 +15,10 @@ large models.
 For more details, please refer to the manual.
 
 ## Repositories:
-Project Homepage: https://github.com/fdabrandao/vpsolver  
-Bitbucket Mirror: https://bitbucket.org/fdabrandao/vpsolver  
+* Project Homepage: <http://vpsolver.dcc.fc.up.pt/>
+* GiHub repository: <https://github.com/fdabrandao/vpsolver>
+* BitBucket repository: <https://bitbucket.org/fdabrandao/vpsolver>
+* Docker repository: <https://registry.hub.docker.com/u/fdabrandao/vpsolver/>
 
 ## Requirements:
 #### Mandatory:
