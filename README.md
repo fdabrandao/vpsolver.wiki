@@ -111,7 +111,7 @@ VPSolver includes a Web APP that can be started as follows:
 ```
 $ python -m pyvpsolver.webapp.app
 ```
-The Web APP can then be accessed on a web browser at `http://127.0.0.1:5555`.
+The Web APP can then be accessed on a web browser at `http://127.0.0.1:5555/`.
 
 ## Scripts
 VPSolver includes several scripts for solving arc-flow models using different
