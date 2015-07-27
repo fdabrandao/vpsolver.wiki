@@ -20,15 +20,6 @@ For more details, please refer to the project wiki [<https://github.com/fdabrand
 * BitBucket repository: <https://bitbucket.org/fdabrandao/vpsolver>
 * Docker repository: <https://registry.hub.docker.com/u/fdabrandao/vpsolver/>
 
-## Table of Contents
-* [Requirements](#requirements)
-* [Setup](#setup)
-* [Docker](#docker)
-* [Scripts](#scripts)
-* [Examples](#examples)
-* [Folders](#folders)
-* [Reports](#reports)
-
 ## Requirements
 #### Mandatory
 
