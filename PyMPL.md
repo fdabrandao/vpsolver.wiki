@@ -562,7 +562,8 @@ solve;
 end;
 ```
 
- Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labeled with `'LOSS'`.
+Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labeled with `'LOSS'`.
+
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
