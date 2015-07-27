@@ -127,11 +127,11 @@ solvers:
 ## Examples
 VPSolver includes several examples:
 
-* `examples/example.sh` - shell commands
-* `examples/example.py` - usage examples of pyvpsolver (the python interface)
-* `examples/example_vbp.py` - solves vector packing instances using pyvpsolver
-* `examples/example_mvbp.py` - solves multiple-choice vector packing instances
-* `examples/example_vsbpp.py` - solves variable-sized bin packing instances
+* `examples/vpsolver/example.sh` - shell commands
+* `examples/vpsolver/example.py` - low level python interface
+* `examples/vpsolver/example_vbp.py` - solves vector packing instances using pyvpsolver (high level python interface)
+* `examples/vpsolver/example_mvbp.py` - solves multiple-choice vector packing instances (high level python interface)
+* `examples/vpsolver/example_vsbpp.py` - solves variable-sized bin packing instances (high level python interface)
 
 ## Folders
 
