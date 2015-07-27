@@ -24,8 +24,6 @@ For more details, please refer to the project wiki [<https://github.com/fdabrand
 * [Requirements](#requirements)
 * [Setup](#setup)
 * [Docker](#docker)
-    * [Docker Setup](#docker-setup)
-    * [Usage](#usage)
 * [Scripts](#scripts)
 * [Examples](#examples)
 * [Folders](#folders)
