@@ -39,7 +39,7 @@ For more details, please refer to the project wiki [<https://github.com/fdabrand
 #### Optional
 
 For the python interface:
-* `python 2.7`
+* `python-2.7`
 * `python-pip`
 * `python-dev`
 * `python-pygraphviz`
