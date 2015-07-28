@@ -58,6 +58,7 @@ With the python interface:
 $ bash build.sh
 $ sudo pip install -r requirements.txt
 $ sudo pip install . --upgrade
+$ bash examples/test.sh test_install
 ```
 
 ## Docker
