@@ -199,11 +199,18 @@ How to use:
     * Actions:
         * calls `script_name` to solve an instance.
     * Usage examples:
-        * `VPSolver.script(script name, .vbp file/VBP object)`
-        * `VPSolver.script(script name, .mps file/MPS object)`
-        * `VPSolver.script(script name, .lp file/LP object)`
-        * `VPSolver.script(script name, .mps file/.lp file/MPS object/LP object, .afg file/AFG object)`
+        * `VPSolver.script(script name, .vbp file/VBP object)`;
+        * `VPSolver.script(script name, .mps file/MPS object)`;
+        * `VPSolver.script(script name, .afg file/VBP object)`;
+        * `VPSolver.script(script name, .lp file/LP object)`;
+        * `VPSolver.script(script name, .mps file/.lp file/MPS object/LP object, .afg file/AFG object)`.
         * Note: the solution can only be extracted if the graph or the original instance are provided.
+
+* `VPSolver.set_verbose(verbose)`
+    * Description: sets the default verbose behaviour.
+    * Arguments:
+        * `verbose`: `True` or `False`.
+    * Note: The default behaviour is overridden if the `verbose` argument is set to a value different than `None` in any API call.
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
