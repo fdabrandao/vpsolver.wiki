@@ -282,7 +282,7 @@ Parameters:
 
   * AMPL:
     * Option 1: `'param_name'` -> parameter name;  
-    *`Option 2: `'param_name{Index_name}'` -> parameter name and index name.
+    * Option 2: `'param_name{Index_name}'` -> parameter name and index name.
   * Python:
     * `values`: dictionary of key:value pairs or a list of values;
     * `i0`: initial index if `values` is a list of values.
