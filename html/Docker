@@ -73,7 +73,7 @@ user@locahost <span class="pl-k">~</span>$ docker build -t fdabrandao/vpsolver v
 <p>Directly using the command line interface:</p>
 
 <div class="highlight highlight-bash"><pre>user@locahost <span class="pl-k">~</span>$ docker run -it fdabrandao/vpsolver bash
-root@55d14f6b6f32:<span class="pl-k">~</span># python examples/example.py
+root@55d14f6b6f32:<span class="pl-k">~</span># python examples/vpsolver/example_vbp.py
 ...</pre></div>
 
 <p>or through the VPSolver Web APP (example URL: <code>http://172.17.0.60:5555/</code>):</p>
