@@ -113,9 +113,10 @@ afg = AFG(instanceA, verbose=False)
 mps_model = MPS(afg, verbose=False)
 
 # Solve the model an extract the solution:
-out, sol = VPSolver.script("vpsolver_glpk.sh", mps_model, verbose=True)
+out, solution = VPSolver.script("vpsolver_glpk.sh", mps_model, afg, verbose=True)
 
 # Print the solution:
+obj, sol = solution
 vbpsolver.print_solution(obj, sol)
 ``` 
 
