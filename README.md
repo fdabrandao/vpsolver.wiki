@@ -137,7 +137,7 @@ $ bin/vbp2afg example.vbp graph.afg
 $ bin/afg2mps graph.afg model.mps  
 # 3. Solve the MIP model and stores the solution in vars.sol:  
 $ bin/solve_gurobi model.mps vars.sol  
-# 4. Outputs the vector packing solution:  
+# 4. Output the vector packing solution:  
 $ bin/vbpsol graph.afg vars.sol  
 ```
 
