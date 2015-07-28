@@ -7,6 +7,7 @@ VPSolver is a vector packing solver based on an arc-flow formulation with graph 
 ## Wiki pages
 * [README](README)
 * [Docker setup](Docker)
+* [Python API](Python-API)
 * [PyMPL documentation](PyMPL)
 
 ## Useful links
