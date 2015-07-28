@@ -207,7 +207,7 @@ How to use:
         * Note: the solution can only be extracted if the graph or the original instance are provided.
 
 * `VPSolver.set_verbose(verbose)`
-    * Description: sets the default verbose behaviour.
+    * Description: sets the default "verbose" behaviour.
     * Arguments:
         * `verbose`: `True` or `False`.
     * Note: The default behaviour is overridden if the `verbose` argument is set to a value different than `None` in any API call.
