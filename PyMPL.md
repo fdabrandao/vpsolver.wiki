@@ -122,7 +122,7 @@ There are three types of calls:
   * [VAR](#var): `$VAR[var_name]{typ="", lb=None, ub=None};`
   * [CON](#con): `$CON[constraint_name]{left, sign, right};`
 
-4. Additional statements for VPSolver:
+4. Additional statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
 
   * [LOAD_VBP](#load_vbp): `$LOAD_VBP[name]{fname, i0=0, d0=0};`
   * [FLOW](#flow): `$FLOW[zvar]{W, w, b, bounds=None};`
