@@ -4,7 +4,7 @@ The VPSolver Python API has 3 levels:
 
 * High-level API: high level wrapper functions, easy and direct usage;
 * Mid-level API: objects that wrap calls to VPSolver executables;
-* Low-level API: direct calls to VPSolver executables.
+* Low-level API: direct calls to VPSolver scripts and executables.
 
 ## Table of Contents
 
