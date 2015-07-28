@@ -281,7 +281,8 @@ Description: creates AMPL parameters.
 Parameters:
 
   * AMPL:
-    * `'param_name'`: parameter name.
+    * Option 1: `'param_name'` -> parameter name;
+    *`Option 2: `'param_name{Index_name}'` -> parameter name and index name;
   * Python:
     * `values`: dictionary of key:value pairs or a list of values;
     * `i0`: initial index if `values` is a list of values.
@@ -299,7 +300,7 @@ Examples:
 ...
 $PARAM[NAME]{"name"}; 
 $PARAM[VALUE]{10};
-$PARAM[D]{{'a': 1, 'b': 2}};
+$PARAM[D{I}]{{'a': 1, 'b': 2}};
 $PARAM[L0]{[1,2,3], i0=0};
 $PARAM[L1]{[1,2,3], i0=1}; # `i0` is the initial index if `values` is a list
 ...
@@ -311,6 +312,7 @@ is replaced by:
 param NAME := 'name';
 param VALUE := 10;
 param D := ['a']1['b']2;
+set I := {'a','b'};
 param L0 := [0]1[1]2[2]3;
 param L1 := [1]1[2]2[3]3;
 ```
