@@ -94,8 +94,9 @@ Examples: [example_mvbp.py](https://github.com/fdabrandao/vpsolver/blob/master/e
 Example:
 
 ```python
-from pyvpsolver import VPSolver, VBP, AFG, MPS, LP
-from pyvpsolver.solvers import vbpsolver
+from pyvpsolver import VPSolver          # from low-level API
+from pyvpsolver import VBP, AFG, MPS, LP # from mid-level API
+from pyvpsolver.solvers import vbpsolver # from high-level API
 
 # Create a vector packing instance:
 instance = VBP(
@@ -120,7 +121,7 @@ vbpsolver.print_solution(obj, sol)
 
 How to import:
 
-* `from pyvpsolver import VPSolver, VBP, AFG, MPS, LP`.
+* `from pyvpsolver import VBP, AFG, MPS, LP`.
 
 Objects:
 
@@ -151,6 +152,57 @@ Objects:
 Examples: [example.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example.py).
 
 ## Low-level API
+
+How to import:
+
+* `from pyvpsolver import VPSolver`.
+
+How to use:
+
+* `VPSolver.vbp2afg(vbp_file, afg_file, verbose=None)`
+    * Description: creates arc-flow graphs for vector packing instances.
+    * Important arguments:
+        * `vbp_file`: a .vbp file or a `VBP` object;
+        * `afg_file`: a .afg file.
+    * Actions:
+        * calls `bin/vbp2afg` to write an arc-flow graph for `vbp_file` in `afg_file`.
+
+* `VPSolver.afg2mps(afg_file, mps_file, verbose=None)`
+    * Description: converts arc-flow grafts to MPS models.
+    * Important arguments:
+        * `afg_file`: a .afg file or a `AFG` object;
+        * `mps_file`: a .mps file.
+    * Actions:
+        * calls `bin/afg2mps` to write the MPS model for `afg_file` in `mps_file`.
+
+* `VPSolver.afg2lp(afg_file, lp_file, verbose=None)`
+    * Description: converts arc-flow grafts to LP models.
+    * Important arguments:
+        * `afg_file`: a .afg file or a `AFG` object;
+        * `mps_file`: a .lp file.
+    * Actions:
+        * calls `bin/afg2lp` to write the LP model for `afg_file` in `lp_file`.
+
+* `VPSolver.vpsolver(vbp_file, verbose=None)`
+    * Description: calls VPSolver.
+    * Important arguments:
+        * `vbp_file`: a .vbp file or a `VBP` object;.
+    * Actions:
+        * calls `bin/vpsolver` to solve an instance (requires Gurobi).
+
+* `output, solution = VPSolver.script(script_name, arg1=None, arg2=None, verbose=None)`
+    * Description: calls VPSolver scripts.
+    * Important arguments:
+        * `script_name`: vpsolver script name (e.g., `vpsolver_glpk.sh`);
+        * `arg1`, `arg2`: arguments to be passed to the script.
+    * Actions:
+        * calls `script_name` to solve an instance.
+    * Usage examples:
+        * `VPSolver.script(script name, .vbp file/VBP object)`
+        * `VPSolver.script(script name, .mps file/MPS object)`
+        * `VPSolver.script(script name, .lp file/LP object)`
+        * `VPSolver.script(script name, .mps file/.lp file/MPS object/LP object, .afg file/AFG object)`
+        * Note: the solution can only be extracted if the graph or the original instance are provided.
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
