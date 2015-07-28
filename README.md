@@ -12,7 +12,9 @@ solvers such as Gurobi and GLPK. VPSolver does not explicitly require any MIP
 solver in particular, though a good  MIP solver may be necessary for solving
 large models.
 
-For more details, please refer to the project wiki [<https://github.com/fdabrandao/vpsolver/wiki>] or to the manual.
+For modelling other problems easily, VPSolver includes a [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API), a modelling language [PyMPL](https://github.com/fdabrandao/vpsolver/wiki/PyMPL), and a [Web APP](#vpsolver-web-app).
+
+For more details, please refer to the [project wiki](https://github.com/fdabrandao/vpsolver/wiki) or to the manual.
 
 ## Repositories
 * Project Homepage: <http://vpsolver.dcc.fc.up.pt/>
