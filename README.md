@@ -54,11 +54,18 @@ $ bash build.sh
 ```
 With the python interface: 
 
-```bash
+```
 $ bash build.sh
 $ sudo pip install -r requirements.txt
 $ sudo pip install . --upgrade
-$ bash examples/test.sh test_install
+$ bash test.sh test_install
+```
+or simply:
+
+
+```
+$ bash install.sh
+$ bash test.sh test_install
 ```
 
 ## Docker
