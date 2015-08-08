@@ -4,6 +4,7 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 
 ## Table of Contents
   * [Examples](#examples)
+  * [PyMPL parser](#pympl-parser)
   * [PyMPL statements](#pympl-statements)
 
 ## Examples
@@ -97,6 +98,31 @@ display{t in T} Z[t]; # number of bins of type t used
 display sum{t in T} C[t] * Z[t]; # cost
 end;
 ```
+## PyMPL parser
+
+```python
+from pyvpsolver import PyMPL  # import the parser
+
+# Create a parser and pass local and global variables to the model:
+parser = PyMPL(locals_=locals(), globals_=globals())`
+
+# Parse a file with PyMPL statements and produce a valid AMPL model:
+parser.parse("pympl_model.mod", "ampl_model.mod")
+
+# Call GLPK to solve the model if the original model uses only valid GMPL statements:
+os.system("glpsol --math ampl_model.mod")
+
+# Call AMPL to solve the model:
+os.system("ampl ampl_model.mod")
+```
+
+[[Folder with examples](https://github.com/fdabrandao/vpsolver/blob/master/examples/pympl/)]
+
+Advanced features:
+* Given a function `f(varname)` that given a variable name returns its value:
+
+  * If any command used implements solution extraction you can use `parser[command_name].extract(f)`;
+  * If any command used implements cut generation you can use `parser[command_name].separate(f)` to generate cutting planes.
 
 ## PyMPL statements
 
