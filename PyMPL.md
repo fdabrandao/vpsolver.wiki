@@ -124,19 +124,19 @@ There are three types of statements:
 
 Additional statements:
 
-1. Additional statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
+1. Statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
 
   * [VBP_LOAD](#vbp_load): `$VBP_LOAD[name]{fname, i0=0, d0=0};`
   * [VBP_FLOW](#vbp_flow): `$VBP_FLOW[zvar]{W, w, b, bounds=None};`
   * [VBP_GRAPH](#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
 
-2. Additional statements for SOS and piecewise linear functions:
+2. Statements for special ordered sets and piecewise linear functions:
 
   * [SOS1](#sos1): `$SOS1{varl, ub=1};`
   * [SOS2](#sos2): `$SOS2{varl, ub=1};`
   * [PWL](#pwl): `$PWL[var_x, var_y]{xyvalues};`
 
-3. Additional statements for TSP:
+3. Statements for TSP:
 
   * [ATSP_MTZ](#atsp_mtz): `$ATSP_MTZ{xvars, DL=False, cuts=False};`
   * [ATSP_SCF](#atsp_scf): `$ATSP_SCF{xvars, cuts=False};`
@@ -420,7 +420,7 @@ s.t. con7: +5*x1+15*x2+10*x3 >= 20;
 ``` 
 Note: all the original constraints are just different representations of the same constraint.
 
-### VPSolver statements
+### Statements for VPSolver
 
 #### VBP_LOAD
 Usage: `$VBP_LOAD[name]{fname, i0=0, d0=0};`
@@ -591,27 +591,181 @@ end;
 
 Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labeled with `'LOSS'`.
 
-### SOS and piecewise line functions statements
+### Statements for special ordered sets and piecewise linear functions
 
 #### SOS1
 Usage: `$SOS1{varl, ub=1};`
 
+Description: creates a special ordered set of type 1 (SOS1) for a set of variables. At most one variable in a SOS1 can take a strictly positive value.
+
+Parameters:
+
+  * Python:
+    * `varl`: list of variable names;
+    * `ub`: largest possible value if non-zero (default 1).
+
+Creates:
+
+  * AMPL:
+    * creates a variables and constraints to model the special ordered set.
+
+Example:
+
+```ampl
+var x{1..3}, >= 0;
+$SOS1{["x[1]", "x[2]", "x[3]"]};
+```
+
 #### SOS2
 Usage: `$SOS2{varl, ub=1};`
+
+Description: creates a special ordered set of type 2 (SOS2) for a set of variables.  At most two variables in a SOS2 can take a strictly positive value, and if two are non-zero these must be consecutive in their ordering.
+
+Parameters:
+
+  * Python:
+    * `varl`: list of variable names;
+    * `ub`: largest possible value if non-zero (default 1).
+
+Creates:
+
+  * AMPL:
+    * creates a variables and constraints to model the special ordered set.
+
+Example:
+
+```ampl
+$PARAM[X{I}]{[0, 10, 15, 25, 30, 35, 40, 45, 50, 55, 60, 70]};
+$PARAM[Y{^I}]{[0, 20, 15, 10, 0, 50, 18, 0, 15, 24, 10, 15]};
+# Model a piecewise linear function
+var x;
+var y;
+# Model a piecewise linear function using a special ordered set of type 2:
+var z{I}, >= 0;
+s.t. fix_x: x = sum{i in I} X[i] * z[i];
+s.t. fix_y: y = sum{i in I} Y[i] * z[i];
+s.t. convexity: sum{i in I} z[i] = 1;
+$SOS2{["z[%d]"%i for i in _sets['I']]};
+```
 
 #### PWL
 Usage: `$PWL[var_x, var_y]{xyvalues};`
 
-### TSP statements
+Description: models a piecewise linear function given a list of pairs (x, y=f(x)).
+
+Parameters:
+
+  * AMPL:
+    * `'var_x'`: name for the first variable;
+    * `'var_y'`: name for the second variable.
+  * Python:
+    * 'xyvalues': list of pairs (x, y=f(x)) for the piecewise linear function f(x).
+
+Creates:
+
+  * AMPL:
+    * creates variables `'var_x'` and `'var_y'`;
+    * creates a variables and constraints to model the piecewise linear function (`'var_y'` = f(`'var_x'`)).
+
+Examples:
+
+```ampl
+$EXEC{
+xvalues = [0, 10, 15, 25, 30, 35, 40, 45, 50, 55, 60, 70]
+yvalues = [0, 20, 15, 10, 0, 50, 18, 0, 15, 24, 10, 15]
+};
+$PWL[x,y]{zip(xvalues, yvalues)};
+```
+
+### Statements for TSP
 
 #### ATSP_MTZ
 Usage: `$ATSP_MTZ{xvars, DL=False, cuts=False};`
 
+Description: creates a submodel for TSP using Miller, Tucker and Zemlin (MTZ) (1960) subtour elimination constraints.
+
+Parameters:
+
+  * Python:
+    * `xvars`: list of binary variables for the arcs in the graph;
+    * `DL`: if `True` uses Desrochers and Laporte (1991) lifted MTZ inequalities;
+    * `cuts`: if `True` stores information for cut generation.
+
+Creates:
+
+  * AMPL:
+    * A submodel for TSP projected on `xvars` variables.
+  * Python:
+    * stores information for cut generation if requested.
+
+Examples:
+
+```ampl
+$SET[V]{set of vertices};
+$SET[A]{set of arcs};
+$PARAM[cost{^A}]{cost of each arc};
+var x{A}, binary;
+minimize total: sum{(i,j) in A} cost[i,j] * x[i,j];
+$ATSP_MTZ{{(i,j): "x[%d,%d]"%(i,j) for i, j in _sets['A']}, DL=True, cuts=True};
+```
+
 #### ATSP_SCF
 Usage: `$ATSP_SCF{xvars, cuts=False};`
 
+Description: creates a submodel for TSP using the single commodity flow model of Gavish and Graves (1978).
+
+Parameters:
+
+  * Python:
+    * `xvars`: list of binary variables for the arcs in the graph;
+    * `cuts`: if `True` stores information for cut generation.
+
+Creates:
+
+  * AMPL:
+    * A submodel for TSP projected on `xvars` variables.
+  * Python:
+    * stores information for cut generation if requested.
+
+Examples:
+
+```ampl
+$SET[V]{set of vertices};
+$SET[A]{set of arcs};
+$PARAM[cost{^A}]{cost of each arc};
+var x{A}, binary;
+minimize total: sum{(i,j) in A} cost[i,j] * x[i,j];
+$ATSP_SCF{{(i,j): "x[%d,%d]"%(i,j) for i, j in _sets['A']}, cuts=True};
+```
+
 #### ATSP_MCF
 Usage: `$ATSP_SCF{xvars, cuts=False};`
+
+Description: creates a submodel for TSP using the multi commodity flow model of Wong (1980) and Claus (1984).
+
+Parameters:
+
+  * Python:
+    * `xvars`: list of binary variables for the arcs in the graph;
+    * `cuts`: if `True` stores information for cut generation.
+
+Creates:
+
+  * AMPL:
+    * A submodel for TSP projected on `xvars` variables.
+  * Python:
+    * stores information for cut generation if requested.
+
+Examples:
+
+```ampl
+$SET[V]{set of vertices};
+$SET[A]{set of arcs};
+$PARAM[cost{^A}]{cost of each arc};
+var x{A}, binary;
+minimize total: sum{(i,j) in A} cost[i,j] * x[i,j];
+$ATSP_MCF{{(i,j): "x[%d,%d]"%(i,j) for i, j in _sets['A']}};
+```
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
