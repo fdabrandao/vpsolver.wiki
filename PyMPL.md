@@ -104,7 +104,7 @@ end;
 
 ## PyMPL statements
 
-There are three types of calls:
+There are three types of statements:
 
 1. `${python code}$`
  
@@ -122,11 +122,25 @@ There are three types of calls:
   * [VAR](#var): `$VAR[var_name]{typ="", lb=None, ub=None, index_set=None};`
   * [CON](#con): `$CON[constraint_name]{left, sign, right};`
 
-4. Additional statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
+Additional statements:
+
+1. Additional statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
 
   * [VBP_LOAD](#vbp_load): `$VBP_LOAD[name]{fname, i0=0, d0=0};`
   * [VBP_FLOW](#vbp_flow): `$VBP_FLOW[zvar]{W, w, b, bounds=None};`
   * [VBP_GRAPH](#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+
+2. Additional statements for SOS and piecewise linear functions:
+
+  * [SOS1](#sos1): `$SOS1{varl, ub=1};`
+  * [SOS2](#sos2): `$SOS2{varl, ub=1};`
+  * [PWL](#pwl): `$PWL[var_x, var_y]{xyvalues};`
+
+3. Additional statements for TSP:
+
+  * [ATSP_MTZ](#atsp_mtz): `$ATSP_MTZ{xvars, DL=False, cuts=False};`
+  * [ATSP_SCF](#atsp_scf): `$ATSP_SCF{xvars, cuts=False};`
+  * [ATSP_MCF](#atsp_mcf): `$ATSP_SCF{xvars, cuts=False};`
 
 **Note**: The values between `[]` are usually used to name new AMPL variables, constraints, sets, or parameters. Names starting with a `^` indicate that the corresponding AMPL element should not be defined by the command. This prefix is useful when the corresponding AMPL element was declared before and we do not want to declared it again.
 
@@ -406,7 +420,7 @@ s.t. con7: +5*x1+15*x2+10*x3 >= 20;
 ``` 
 Note: all the original constraints are just different representations of the same constraint.
 
-### Detailed description of VPSolver statements
+### VPSolver statements
 
 #### VBP_LOAD
 Usage: `$VBP_LOAD[name]{fname, i0=0, d0=0};`
@@ -577,6 +591,27 @@ end;
 
 Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labeled with `'LOSS'`.
 
+### SOS and piecewise line functions statements
+
+#### SOS1
+Usage: `$SOS1{varl, ub=1};`
+
+#### SOS2
+Usage: `$SOS2{varl, ub=1};`
+
+#### PWL
+Usage: `$PWL[var_x, var_y]{xyvalues};`
+
+### TSP statements
+
+#### ATSP_MTZ
+Usage: `$ATSP_MTZ{xvars, DL=False, cuts=False};`
+
+#### ATSP_SCF
+Usage: `$ATSP_SCF{xvars, cuts=False};`
+
+#### ATSP_MCF
+Usage: `$ATSP_SCF{xvars, cuts=False};`
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
