@@ -12,12 +12,12 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 
 ```ampl
 # Load a vector packing instance from a file:
-$LOAD_VBP[instance1{I,D}]{"instance1.vbp", i0=1};
+$VBP_LOAD[instance1{I,D}]{"instance1.vbp", i0=1};
 
 var x{I}, >= 0;
 
 # Generate an arc-flow model for instance1:
-$FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
+$VBP_FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
 # Variable declarations and flow conservation constraints will be created here
 
 minimize obj: Z;
@@ -61,9 +61,9 @@ var Z{T}, integer, >= 0;
 # Assignment variables:
 var x{T, I}, integer, >= 0;
 # Generate an arc-flow graph for each bin type:
-$FLOW[^Z[1]]{W1, ws, ["x[1, %d]"%i for i in _sets['I']]};
-$FLOW[^Z[2]]{W2, ws, ["x[2, %d]"%i for i in _sets['I']]};
-$FLOW[^Z[3]]{W3, ws, ["x[3, %d]"%i for i in _sets['I']]};
+$VBP_FLOW[^Z[1]]{W1, ws, ["x[1, %d]"%i for i in _sets['I']]};
+$VBP_FLOW[^Z[2]]{W2, ws, ["x[2, %d]"%i for i in _sets['I']]};
+$VBP_FLOW[^Z[3]]{W3, ws, ["x[3, %d]"%i for i in _sets['I']]};
 # Note: the ^prefix is used to avoid the redefinition of Z
 
 minimize obj: sum{t in T} C[t] * Z[t];
@@ -78,10 +78,10 @@ end;
 
 ```ampl
 # Load a vector packing instance from a file: 
-$LOAD_VBP[instance1{I,D}]{"instance.vbp", i0=1}; 
+$VBP_LOAD[instance1{I,D}]{"instance.vbp", i0=1}; 
 
 # Generate the arc_flow graph and create sets V and A for the set of vertices and arcs, respectively:
-$GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
+$VBP_GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
 
 var Z, integer, >= 0; # amount of flow in the feedback arc
 var f{A}, integer, >= 0; # amount of flow in each arc
@@ -119,14 +119,14 @@ There are three types of calls:
 
   * [SET](#set): `$SET[set_name]{values};`
   * [PARAM](#param): `$PARAM[param_name]{values, i0=0};`
-  * [VAR](#var): `$VAR[var_name]{typ="", lb=None, ub=None};`
+  * [VAR](#var): `$VAR[var_name]{typ="", lb=None, ub=None, index_set=None};`
   * [CON](#con): `$CON[constraint_name]{left, sign, right};`
 
 4. Additional statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
 
-  * [LOAD_VBP](#load_vbp): `$LOAD_VBP[name]{fname, i0=0, d0=0};`
-  * [FLOW](#flow): `$FLOW[zvar]{W, w, b, bounds=None};`
-  * [GRAPH](#graph): `$GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+  * [VBP_LOAD](#vbp_load): `$VBP_LOAD[name]{fname, i0=0, d0=0};`
+  * [VBP_FLOW](#vbp_flow): `$VBP_FLOW[zvar]{W, w, b, bounds=None};`
+  * [VBP_GRAPH](#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
 
 **Note**: The values between `[]` are usually used to name new AMPL variables, constraints, sets, or parameters. Names starting with a `^` indicate that the corresponding AMPL element should not be defined by the command. This prefix is useful when the corresponding AMPL element was declared previously and we do not want to declared it again.
 
@@ -319,18 +319,20 @@ param L1 := [1]1[2]2[3]3;
 Note: Is is possible to call external functions (i.e., `$PARAM[X]{some_function(...)}`) that return the parameter.
 
 #### VAR
-Usage: `$VAR[var_name]{typ="", lb=None, ub=None};`
+Usage: `$VAR[var_name]{typ="", lb=None, ub=None, index_set=None};`
  
 Description: creates AMPL variables.
 
 Parameters:
 
   * AMPL:
-    * `'var_name'`: variable name.
+    * Option 1: `'var_name'` ->  variable name;
+    * Option 2: `'var_name{Iname}'` -> variable name and index name (`index_set` must be provided).
   * Python:
     * `typ`: variable type (e.g., "integer");
     * `lb`: variable lower bound;
-    * `ub`: variable upper bound.
+    * `ub`: variable upper bound;
+    * `index_set`: index set for the variable.
 
 Creates:
 
@@ -401,8 +403,8 @@ Note: all the original constraints are just different representations of the sam
 
 ### Detailed description of VPSolver statements
 
-#### LOAD_VBP
-Usage: `$LOAD_VBP[name]{fname, i0=0, d0=0};`
+#### VBP_LOAD
+Usage: `$VBP_LOAD[name]{fname, i0=0, d0=0};`
 
 Description: loads vector packing instances.
 
@@ -410,8 +412,8 @@ Parameters:
 
   * AMPL:
     * Option 1: `'name'` -> symbolic name for the instance;
-    * Option 2: `'name{Iname}'` -> symbolic name for the instance and for the index set;
-    * Option 3: `'name{Iname, Dname}'` -> symbolic name for the instance, for the index set and for the dimension set;
+    * Option 2: `'name{Iname}'` -> symbolic name for the instance, and for the index set;
+    * Option 3: `'name{Iname, Dname}'` -> symbolic name for the instance, for the index set, and for the dimension set;
   * Python:
     * `fname`: file name;
     * `i0`: initial index for items (default 0);
@@ -450,7 +452,7 @@ Examples:
 
 ```ampl
 ...
-$LOAD_VBP[instance{I,D}]{"instance.vbp", i0=1, d0=0}
+$VBP_LOAD[instance{I,D}]{"instance.vbp", i0=1, d0=0}
 ...
 ```
  
@@ -467,8 +469,8 @@ param instance1_b{I};   # item demands
 param instance1_w{I,D}; # item weights
 ```
 
-#### FLOW
-Usage: `$FLOW[zvar_name]{W, w, b, bounds=None};`
+#### VBP_FLOW
+Usage: `$VBP_FLOW[zvar_name]{W, w, b, bounds=None};`
 
 Description: generates arc-flow models for vector packing instances.
 
@@ -493,9 +495,9 @@ Creates:
 Examples:
 
 ```ampl
-$LOAD_VBP[instance1{I,D}]{"instance.vbp",1};
+$VBP_LOAD[instance1{I,D}]{"instance.vbp",1};
 var x{I}, >= 0;
-$FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};    
+$VBP_FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};    
 
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
@@ -518,8 +520,8 @@ solve;
 end;
 ```
 
-#### GRAPH
-Usage: `$GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+#### VBP_GRAPH
+Usage: `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
 
 Description: generates arc-flow graphs for vector packing instances.  
 
@@ -546,8 +548,8 @@ Creates:
 Examples:
 
 ```ampl
-$LOAD_VBP[instance1{I,D}]{"instance.vbp", i0=1}; 
-$GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
+$VBP_LOAD[instance1{I,D}]{"instance.vbp", i0=1}; 
+$VBP_GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
 
 var Z, integer, >= 0; # amount of flow in the feedback arc
 var f{A}, integer, >= 0; # amount of flow in each arc
