@@ -8,6 +8,28 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 
 ## Examples
 
+``piecewise_linear.mod``
+
+```ampl
+$EXEC{
+xvalues = [0, 10, 15, 25, 30, 35, 40, 45, 50, 55, 60, 70]
+yvalues = [0, 20, 15, 10, 0, 50, 18, 0, 15, 24, 10, 15]
+};
+
+var u >= 0;
+# Model a piecewise linear function given a list of pairs (x, y=f(x)):
+$PWL[x,y]{zip(xvalues, yvalues)};
+
+maximize obj: 2*x + 15*y;
+s.t. A: 3*x + 4*y <= 250;
+s.t. B: 7*x - 2*y + 3*u <= 170;
+
+solve;
+display x, y, u;
+display "Objective:", 2*x + 15*y;
+end;
+```
+
 ``vector_packing.mod``:
 
 ```ampl
@@ -72,33 +94,6 @@ s.t. demand{i in I}: sum{t in T} x[t, i] >= b[i];
 solve;
 display{t in T} Z[t]; # number of bins of type t used
 display sum{t in T} C[t] * Z[t]; # cost
-end;
-```
-``arcflow.mod``
-
-```ampl
-# Load a vector packing instance from a file: 
-$VBP_LOAD[instance1{I,D}]{"instance.vbp", i0=1}; 
-
-# Generate the arc_flow graph and create sets V and A for the set of vertices and arcs, respectively:
-$VBP_GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
-
-var Z, integer, >= 0; # amount of flow in the feedback arc
-var f{A}, integer, >= 0; # amount of flow in each arc
-
-# Objective:
-maximize obj: Z;
-
-# Flow conservation constraints:
-s.t. flowcon{k in V diff {'S','T'}}: 
-sum{(u,v,i) in A: v == k} f[u,v,i] - sum{(u,v,i) in A: u == k} f[u, v, i] = 0;
-s.t. flowconS: sum{(u,v,i) in A: u == 'S'} f[u,v,i] = Z;
-s.t. flowconT: sum{(u,v,i) in A: v == 'T'} f[u,v,i] = Z;
-
-# Demand constraints:
-s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= instance1_b[i];
-
-solve;
 end;
 ```
 
@@ -478,14 +473,14 @@ $VBP_LOAD[instance{I,D}]{"instance.vbp", i0=1, d0=0}
 is replaced by:
 
 ```ampl
-param instance1_m := 4; # number of different item types
-param instance1_n := 17;# total number of items
-param instance1_p := 2; # number of dimensions
-set I := {1,2,3,4};     # index set for items (starting at `i0`)
-set D := {0,1};         # index set for dimensions (starting at `d0`)
-param instance1_W{D};   # bin capacity
-param instance1_b{I};   # item demands
-param instance1_w{I,D}; # item weights
+param instance_m := 4; # number of different item types
+param instance_n := 17;# total number of items
+param instance_p := 2; # number of dimensions
+set I := {1,2,3,4};    # index set for items (starting at `i0`)
+set D := {0,1};        # index set for dimensions (starting at `d0`)
+param instance_W{D};   # bin capacity
+param instance_b{I};   # item demands
+param instance_w{I,D}; # item weights
 ```
 
 #### VBP_FLOW
@@ -570,23 +565,19 @@ Examples:
 $VBP_LOAD[instance1{I,D}]{"instance.vbp", i0=1}; 
 $VBP_GRAPH[V,A]{_instance1.W, _instance1.w, _sets['I']};
 
+# Variables:
 var Z, integer, >= 0; # amount of flow in the feedback arc
 var f{A}, integer, >= 0; # amount of flow in each arc
-
 # Objective:
 maximize obj: Z;
-
 # Flow conservation constraints:
-s.t. flowcon{k in V diff {'S','T'}}: 
-  sum{(u,v,i) in A: v == k} f[u,v,i] - sum{(u,v,i) in A: u == k} f[u, v, i] = 0;
-s.t. flowconS: sum{(u,v,i) in A: u == 'S'} f[u,v,i] = Z;
-s.t. flowconT: sum{(u,v,i) in A: v == 'T'} f[u,v,i] = Z;
-
+s.t. flowcon{k in V}: 
+    sum{(u,v,i) in A: v == k} f[u,v,i]  - sum{(u,v,i) in A: u == k} f[u, v, i] 
+    = if k == 'T' then Z else
+      if k == 'S' then -Z else
+      0;
 # Demand constraints:
 s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= instance1_b[i];
-
-solve;
-end;
 ```
 
 Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labeled with `'LOSS'`.
