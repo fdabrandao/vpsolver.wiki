@@ -11,6 +11,7 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 ``piecewise_linear.mod``
 
 ```ampl
+# Evaluate python code:
 $EXEC{
 xvalues = [0, 10, 15, 25, 30, 35, 40, 45, 50, 55, 60, 70]
 yvalues = [0, 20, 15, 10, 0, 50, 18, 0, 15, 24, 10, 15]
