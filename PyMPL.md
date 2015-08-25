@@ -116,7 +116,7 @@ os.system("glpsol --math ampl_model.mod")
 os.system("ampl ampl_model.mod")
 ```
 
-[[Folder with examples](https://github.com/fdabrandao/vpsolver/blob/master/examples/pympl/)]
+[[Folder with examples](https://github.com/fdabrandao/pympl/tree/master/examples)]
 
 Advanced features:
 * Given a function `f(varname)` that given a variable name returns its value:
