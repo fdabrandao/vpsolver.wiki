@@ -1,4 +1,4 @@
-# Docker
+## Docker
 
 Docker is an open platform for building, shipping and running applications. Docker allows [VPSolver](https://github.com/fdabrandao/vpsolver) to run on a large variety of platforms with very little effort.
 
