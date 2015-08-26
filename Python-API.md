@@ -1,4 +1,4 @@
-# Python API
+## Python API
 
 The VPSolver Python API has 3 levels:
 
