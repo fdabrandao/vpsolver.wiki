@@ -36,7 +36,7 @@ For more details, please refer to the [project wiki](https://github.com/fdabrand
 
 For the [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API) and [Web App](#vpsolver-web-app):
 
-* `python-2.7`
+* `python-2.7` or `python-3`
 * `python-pip`
 * `python-dev`
 * `python-pygraphviz`
@@ -178,7 +178,7 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
 * `bin/`: vpsolver executables
 * `scripts/`: vpsolver scripts
 * `src/`: vpsolver source code in C++
-* `pyvpsolver/`: pyvpsolver source code in Python 2.7
+* `pyvpsolver/`: pyvpsolver source code in Python
 * `examples/`: vpsolver and pyvpsolver examples
 * `reports/`: technical reports on the underlying algorithms and models
 
