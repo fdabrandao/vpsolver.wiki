@@ -24,7 +24,7 @@ Directly using the command line interface:
 ```bash
 user@locahost ~$ docker run --rm -it fdabrandao/vpsolver bash
 root@55d14f6b6f32:~# source venv2.7/bin/activate # load a virtualenv
-root@55d14f6b6f32:~# python examples/vpsolver/example_vbp.py
+(venv2.7)root@55d14f6b6f32:~# python examples/vpsolver/example_vbp.py
 ...
 ```
 
