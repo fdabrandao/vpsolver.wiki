@@ -59,16 +59,16 @@ With the python interface:
 
 ```
 $ bash build.sh
-$ sudo pip install -r requirements.txt
-$ sudo pip install . --upgrade
-$ bash test.sh test_install
+$ pip install -r requirements.txt
+$ pip install . --upgrade
+$ bash test.sh
 ```
 or simply:
 
 
 ```
 $ bash install.sh
-$ bash test.sh test_install
+$ bash test.sh
 ```
 
 ## Docker
