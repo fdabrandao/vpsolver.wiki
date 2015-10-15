@@ -6,6 +6,7 @@
 * PyMPL documentation: <https://github.com/fdabrandao/pympl/wiki>
 * GiHub repository: <https://github.com/fdabrandao/pympl>
 * BitBucket repository: <https://bitbucket.org/fdabrandao/pympl>
+* PyPI repository: <https://pypi.python.org/pypi/PyMPL/>
 
 ***
 Copyright © Filipe Brandão. All rights reserved.
