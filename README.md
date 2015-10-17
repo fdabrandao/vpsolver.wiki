@@ -30,7 +30,7 @@ For more details, please refer to the [project wiki](https://github.com/fdabrand
 #### Mandatory
 
 * MIP solver: Gurobi, CPLEX, GLPK, COIN-OR, SCIP, lp_solve, ...  
-* UNIX-like operating system or a UNIX-like environment such as Cygwin
+* UNIX-like operating system or a UNIX-like environment such as [Cygwin](https://www.cygwin.com/)
 * `g++ >= 4.8`; `make >= 3.0`; `bash >= 3.0`
       
 #### Optional
@@ -38,6 +38,7 @@ For more details, please refer to the [project wiki](https://github.com/fdabrand
 For the [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API) and [Web App](#vpsolver-web-app):
 
 * `python-2.7` or `python-3.x`
+* `python-setuptools`
 * `python-pip`
 * `python-dev`
 * `glpk-utils`
@@ -48,7 +49,7 @@ It has been successfully compiled and run on the following platforms:
 * **Linux**;
 * **Mac OS X**;
 * On a large variety of platforms including **Windows** using a [Docker container](#docker);
-* It may also work on **Windows** using Cygwin (a Unix-like environment and command-line interface).
+* It also runs on **Windows** using [Cygwin](https://www.cygwin.com/) (a Unix-like environment and command-line interface).
 
 ## Setup
 Without the python interface: 
