@@ -39,7 +39,6 @@ For the [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API) and
 * `python-2.7` or `python-3.x`
 * `python-pip`
 * `python-dev`
-* `python-pygraphviz`
 * `glpk-utils`
  
 #### Platforms
