@@ -122,7 +122,7 @@ URL: http://172.17.0.60:5555/
 ...
 ```
 
-For more details, please refer to the project wiki [https://github.com/fdabrandao/vpsolver/wiki/docker].
+For more details, please refer to the [project wiki](https://github.com/fdabrandao/vpsolver/wiki/docker).
 
 ## VPSolver Web App
 VPSolver includes a Web App that can be started as follows:
