@@ -24,6 +24,7 @@ For more details, please refer to the [project wiki](https://github.com/fdabrand
 * GiHub repository: <https://github.com/fdabrandao/vpsolver>
 * BitBucket repository: <https://bitbucket.org/fdabrandao/vpsolver>
 * Docker repository: <https://hub.docker.com/r/fdabrandao/vpsolver/>
+* PyPI repository: <https://pypi.python.org/pypi/pyvpsolver>
 
 ## Requirements
 #### Mandatory
