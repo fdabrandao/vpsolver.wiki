@@ -20,7 +20,7 @@ For modelling other problems easily, VPSolver includes a [Python API](https://gi
 For more details, please refer to the [project wiki](https://github.com/fdabrandao/vpsolver/wiki) or to the manual.
 
 #### Repositories
-* Project Homepage: <http://vpsolver.dcc.fc.up.pt/>
+* Project Homepage: <http://vpsolver.dcc.fc.up.pt>
 * GiHub repository: <https://github.com/fdabrandao/vpsolver>
 * BitBucket repository: <https://bitbucket.org/fdabrandao/vpsolver>
 * Docker repository: <https://hub.docker.com/r/fdabrandao/vpsolver>
