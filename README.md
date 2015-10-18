@@ -46,10 +46,10 @@ For the [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API) and
 #### Platforms
 It has been successfully compiled and run on the following platforms:
 
-* **Linux**;
-* **Mac OS X**;
-* On a large variety of platforms including **Windows** using a [Docker container](#docker);
-* It also runs on **Windows** using [Cygwin](https://www.cygwin.com/) (a Unix-like environment and command-line interface).
+* **Linux**
+* **Mac OS X**
+* On a large variety of platforms including **Windows** using a [Docker container](#docker)
+* It also runs on **Windows** using [Cygwin](https://www.cygwin.com/) (a Unix-like environment and command-line interface)
 
 ## Setup
 Without the python interface: 
