@@ -178,13 +178,13 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
 
 ## Folders
 
-* `doc/`: documentation
+* `docs/`: documentation
 * `scripts/`: vpsolver scripts
 * `bin/`: vpsolver executables
 * `src/`: vpsolver source code in C++
 * `pyvpsolver/`: pyvpsolver source code in Python
 * `examples/`: vpsolver and pyvpsolver examples
-* `doc/reports/`: technical reports on the underlying algorithms and models
+* `docs/reports/`: technical reports on the underlying algorithms and models
 
 ## Reports
 VPSolver was proposed in:
