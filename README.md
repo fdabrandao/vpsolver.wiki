@@ -198,18 +198,18 @@ Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887).
 
 See also:
 
-* [2] Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
+* [3] Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-13,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.
 
-* [3] Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
+* [4] Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-09,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.
 
-* [4] Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
+* [5] Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
 Master’s thesis, Faculdade de Ciências da Universidade do Porto, Portugal.
 
-* [5] Computational results on several benchmark test data sets:  
+* [6] Computational results on several benchmark test data sets:  
 http://www.dcc.fc.up.pt/~fdabrandao/research/vpsolver/results/
 
 
