@@ -38,9 +38,9 @@ How to use:
 
 * `obj, sol = vbpsolver.solve(W, w, b, verbose=False, script="vpsolver_glpk.sh")`
     * Important arguments:
-        * `W`: Bin capacity;
-        * `w`: Item weights;
-        * `b`: Item demands;
+        * `W`: bin capacity;
+        * `w`: item weights;
+        * `b`: item demands;
         * `script`: VPSolver script that will be used to solve the model.
     * Returns:
         * `obj`: objective value;
@@ -64,11 +64,11 @@ How to use:
 
 * `obj, lst_sol = mvpsolver.solve(Ws, Cs, Qs, ws, b, verbose=False, script="vpsolver_glpk.sh")`
     * Important arguments:
-        * `Ws`: Bin capacities;
-        * `Cs`: Bin costs;
-        * `Qs`: Number of bins available;
-        * `ws`: Item weights;
-        * `b`: Item demands;
+        * `Ws`: bin capacities;
+        * `Cs`: bin costs;
+        * `Qs`: number of bins available;
+        * `ws`: item weights;
+        * `b`: item demands;
         * `script`: VPSolver script that will be used to solve the model.
     * Returns:
         * `obj`: objective value;
@@ -94,8 +94,8 @@ from pyvpsolver.solvers import vbpsolver # from high-level API
 
 # Create a vector packing instance:
 instance = VBP(
-    [5180], # bin capacity
-    [1120, 1250, 520, 1066, 1000, 1150], # item weights
+    (5180,), # bin capacity
+    [(1120,), (1250,), (520,), (1066,), (1000,), (1150,)], # item weights
     [9, 5, 91, 18, 11, 64], # item demands
     verbose=False
 )
