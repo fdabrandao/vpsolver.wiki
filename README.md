@@ -188,8 +188,7 @@ VPSolver was proposed in:
 
 * [1] Brandão, F. and Pedroso, J. P. (2016). Bin packing and related problems: General arc-flow formulation with graph compression.
 Computers & Operations Research, 69:56 – 67.  
-doi: [http://dx.doi.org/10.1016/j.cor.2015.11.009](http://authors.elsevier.com/a/1SKHP15N8Rug2A
-).
+doi: [http://dx.doi.org/10.1016/j.cor.2015.11.009](http://authors.elsevier.com/a/1SKHP15N8Rug2A).
 
 * [2] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
 General Arc-flow Formulation with Graph Compression. Technical Report
