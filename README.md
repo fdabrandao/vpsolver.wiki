@@ -8,7 +8,7 @@ Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 [VPSolver](https://github.com/fdabrandao/vpsolver) is a vector packing solver based on an arc-flow formulation with graph
 compression.  VPSolver generates very strong models (equivalent to Gilmore and
 Gomory's) that can be solved using general-purpose mixed-integer programming
-solvers such as Gurobi and GLPK [1]. VPSolver does not explicitly require any MIP
+solvers such as Gurobi and GLPK (see, e.g., [1] and [2]). VPSolver does not explicitly require any MIP
 solver in particular, though a good  MIP solver may be necessary for solving
 large models.
 
@@ -186,7 +186,10 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
 ## Reports
 VPSolver was proposed in:
 
-* [1] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
+* [1] Brandão, F. and Pedroso, J. P. (2016). Bin packing and related problems: General arc-flow formulation with graph compression.
+Computers & Operations Research, 69:56 – 67. doi: <http://dx.doi.org/10.1016/j.cor.2015.11.009>.
+
+* [2] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
 General Arc-flow Formulation with Graph Compression. Technical Report
 DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
 Porto, Portugal.
