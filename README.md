@@ -187,12 +187,13 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
 VPSolver was proposed in:
 
 * [1] Brandão, F. and Pedroso, J. P. (2016). Bin packing and related problems: General arc-flow formulation with graph compression.
-Computers & Operations Research, 69:56 – 67. doi: <http://dx.doi.org/10.1016/j.cor.2015.11.009>.
+Computers & Operations Research, 69:56 – 67.  
+doi: <http://dx.doi.org/10.1016/j.cor.2015.11.009>.
 
 * [2] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
 General Arc-flow Formulation with Graph Compression. Technical Report
 DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
-Porto, Portugal.
+Porto, Portugal.  
 Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887).
 
 See also:
