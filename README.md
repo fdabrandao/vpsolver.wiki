@@ -133,8 +133,6 @@ The Web App can then be accessed on a web browser at `http://127.0.0.1:5555/`.
 * `$ bin/vbp2afg instance.vbp graph.afg`: builds an arc-flow graph `graph.afg` for `instance.vbp`;
 * `$ bin/afg2mps graph.afg model.mps`: creates a MPS model `model.mps` for `graph.afg`;
 * `$ bin/afg2lp graph.afg model.lp`: creates a LP model `model.lp` for `graph.afg`;
-* `$ bin/solve_gurobi model.mps vars.sol`: solves `model.mps` using Gurobi and writes the solution to `vars.sol`;
-* `$ bin/solve_glpk model.mps vars.sol`: solves `model.mps` using GLPK and writes the solution to `vars.sol`;
 * `$ bin/vbpsol graph.afg vars.sol`: extracts a vector packing solution from an arc-flow solution `vars.sol` associated with the graph `graph.afg`.
 
 Usage:
@@ -145,7 +143,7 @@ $ bin/vbp2afg example.vbp graph.afg
 # 2. Convert the arc-flow graph into a .mps file model.mps:  
 $ bin/afg2mps graph.afg model.mps  
 # 3. Solve the MIP model and stores the solution in vars.sol:  
-$ bin/solve_gurobi model.mps vars.sol  
+$ scritps/vpsolver_gurobi.sh --mps model.mps --wsol vars.sol
 # 4. Extract the vector packing solution:  
 $ bin/vbpsol graph.afg vars.sol  
 ```
