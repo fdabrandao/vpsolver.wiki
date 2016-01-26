@@ -38,7 +38,6 @@ For more details, please refer to the [project wiki](https://github.com/fdabrand
 For the [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API) and [Web App](#vpsolver-web-app):
 
 * `python-2.7` or `python-3.x`
-* `python-setuptools`
 * `python-pip`
 * `python-dev`
 * `glpk-utils`
@@ -55,21 +54,16 @@ It has been successfully compiled and run on the following platforms:
 Without the python interface: 
 
 ```bash
-$ bash build.sh  
+$ ./configure
+$ make
+$ make install
+$ bash test.sh
 ```
 With the python interface: 
 
 ```
-$ bash build.sh
 $ pip install -r requirements.txt
 $ pip install . --upgrade
-$ bash test.sh
-```
-or simply:
-
-
-```
-$ bash install.sh
 $ bash test.sh
 ```
 
