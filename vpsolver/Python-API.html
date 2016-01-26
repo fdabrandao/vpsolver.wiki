@@ -49,7 +49,7 @@
               
               <div class="markdown-body entry-content">
                 <h2>
-<a id="user-content-python-api" class="anchor" href="#python-api" aria-hidden="true"><span class="octicon octicon-link"></span></a>Python API</h2>
+<a id="user-content-python-api" class="anchor" href="#python-api" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Python API</h2>
 
 <p>The VPSolver Python API has 3 levels:</p>
 
@@ -63,28 +63,28 @@
 </ul>
 
 <h3>
-<a id="user-content-high-level-api" class="anchor" href="#high-level-api" aria-hidden="true"><span class="octicon octicon-link"></span></a>High-level API</h3>
+<a id="user-content-high-level-api" class="anchor" href="#high-level-api" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>High-level API</h3>
 
 <p>Example:</p>
 
 <div class="highlight highlight-source-python"><pre><span class="pl-k">from</span> pyvpsolver.solvers <span class="pl-k">import</span> vbpsolver
 
-W <span class="pl-k">=</span> (<span class="pl-c1">5180</span>, <span class="pl-c1">2</span>)
+<span class="pl-c1">W</span> <span class="pl-k">=</span> (<span class="pl-c1">5180</span>, <span class="pl-c1">2</span>)
 w <span class="pl-k">=</span> [(<span class="pl-c1">1120</span>,<span class="pl-c1">1</span>), (<span class="pl-c1">1250</span>,<span class="pl-c1">1</span>), (<span class="pl-c1">520</span>,<span class="pl-c1">1</span>), (<span class="pl-c1">1066</span>,<span class="pl-c1">1</span>), (<span class="pl-c1">1000</span>,<span class="pl-c1">1</span>), (<span class="pl-c1">1150</span>,<span class="pl-c1">1</span>)]
 b <span class="pl-k">=</span> [<span class="pl-c1">9</span>, <span class="pl-c1">5</span>, <span class="pl-c1">91</span>, <span class="pl-c1">18</span>, <span class="pl-c1">11</span>, <span class="pl-c1">64</span>]
 
 <span class="pl-c"># Solve a vector packing instance:</span>
 obj, sol <span class="pl-k">=</span> vbpsolver.solve(
-    W, w, b, <span class="pl-smi">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>, <span class="pl-smi">script</span><span class="pl-k">=</span><span class="pl-s"><span class="pl-pds">"</span>vpsolver_glpk.sh<span class="pl-pds">"</span></span>
+    <span class="pl-c1">W</span>, w, b, <span class="pl-v">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>, <span class="pl-v">script</span><span class="pl-k">=</span><span class="pl-s"><span class="pl-pds">"</span>vpsolver_glpk.sh<span class="pl-pds">"</span></span>
 )
-<span class="pl-k">print</span> <span class="pl-s"><span class="pl-pds">"</span>obj:<span class="pl-pds">"</span></span>, obj
-<span class="pl-k">print</span> <span class="pl-s"><span class="pl-pds">"</span>sol:<span class="pl-pds">"</span></span>, sol
+<span class="pl-c1">print</span> <span class="pl-s"><span class="pl-pds">"</span>obj:<span class="pl-pds">"</span></span>, obj
+<span class="pl-c1">print</span> <span class="pl-s"><span class="pl-pds">"</span>sol:<span class="pl-pds">"</span></span>, sol
 vbpsolver.print_solution(obj, sol)</pre></div>
 
 <p>The high level API (<code>pyvpsolver.solvers</code>) includes two solvers: <code>vbpsolver</code> (for vector packing) and <code>mvbpsolver</code> (for multiple-choice vector packing).</p>
 
 <h4>
-<a id="user-content-vector-packing-solver-functions" class="anchor" href="#vector-packing-solver-functions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Vector Packing Solver functions</h4>
+<a id="user-content-vector-packing-solver-functions" class="anchor" href="#vector-packing-solver-functions" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Vector Packing Solver functions</h4>
 
 <p>How to import: </p>
 
@@ -150,7 +150,7 @@ vbpsolver.print_solution(obj, sol)</pre></div>
 <p>Examples: <a href="https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_vbp.py">example_vbp.py</a>.</p>
 
 <h4>
-<a id="user-content-multiple-choice-vector-packing-solver-functions" class="anchor" href="#multiple-choice-vector-packing-solver-functions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Multiple-choice Vector Packing Solver functions</h4>
+<a id="user-content-multiple-choice-vector-packing-solver-functions" class="anchor" href="#multiple-choice-vector-packing-solver-functions" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Multiple-choice Vector Packing Solver functions</h4>
 
 <p>How to import:</p>
 
@@ -220,12 +220,12 @@ vbpsolver.print_solution(obj, sol)</pre></div>
 <p>Examples: <a href="https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_mvbp.py">example_mvbp.py</a> and <a href="https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_vsbpp.py">example_vsbpp.py</a>.</p>
 
 <h3>
-<a id="user-content-mid-level-api" class="anchor" href="#mid-level-api" aria-hidden="true"><span class="octicon octicon-link"></span></a>Mid-level API</h3>
+<a id="user-content-mid-level-api" class="anchor" href="#mid-level-api" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Mid-level API</h3>
 
 <p>Example:</p>
 
 <div class="highlight highlight-source-python"><pre><span class="pl-k">from</span> pyvpsolver <span class="pl-k">import</span> VPSolver          <span class="pl-c"># from low-level API</span>
-<span class="pl-k">from</span> pyvpsolver <span class="pl-k">import</span> VBP, AFG, MPS, LP <span class="pl-c"># from mid-level API</span>
+<span class="pl-k">from</span> pyvpsolver <span class="pl-k">import</span> <span class="pl-c1">VBP</span>, <span class="pl-c1">AFG</span>, <span class="pl-c1">MPS</span>, <span class="pl-c1">LP</span> <span class="pl-c"># from mid-level API</span>
 <span class="pl-k">from</span> pyvpsolver.solvers <span class="pl-k">import</span> vbpsolver <span class="pl-c"># from high-level API</span>
 
 <span class="pl-c"># Create a vector packing instance:</span>
@@ -233,17 +233,17 @@ instance <span class="pl-k">=</span> VBP(
     [<span class="pl-c1">5180</span>], <span class="pl-c"># bin capacity</span>
     [<span class="pl-c1">1120</span>, <span class="pl-c1">1250</span>, <span class="pl-c1">520</span>, <span class="pl-c1">1066</span>, <span class="pl-c1">1000</span>, <span class="pl-c1">1150</span>], <span class="pl-c"># item weights</span>
     [<span class="pl-c1">9</span>, <span class="pl-c1">5</span>, <span class="pl-c1">91</span>, <span class="pl-c1">18</span>, <span class="pl-c1">11</span>, <span class="pl-c1">64</span>], <span class="pl-c"># item demands</span>
-    <span class="pl-smi">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>
+    <span class="pl-v">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>
 )
 
 <span class="pl-c"># Create an arc-flow graph for the instance:</span>
-afg <span class="pl-k">=</span> AFG(instanceA, <span class="pl-smi">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>)
+afg <span class="pl-k">=</span> AFG(instanceA, <span class="pl-v">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>)
 
 <span class="pl-c"># Create .mps model for the graph:</span>
-mps_model <span class="pl-k">=</span> MPS(afg, <span class="pl-smi">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>)
+mps_model <span class="pl-k">=</span> MPS(afg, <span class="pl-v">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>)
 
 <span class="pl-c"># Solve the model an extract the solution:</span>
-out, solution <span class="pl-k">=</span> VPSolver.script(<span class="pl-s"><span class="pl-pds">"</span>vpsolver_glpk.sh<span class="pl-pds">"</span></span>, mps_model, afg, <span class="pl-smi">verbose</span><span class="pl-k">=</span><span class="pl-c1">True</span>)
+out, solution <span class="pl-k">=</span> VPSolver.script(<span class="pl-s"><span class="pl-pds">"</span>vpsolver_glpk.sh<span class="pl-pds">"</span></span>, mps_model, afg, <span class="pl-v">verbose</span><span class="pl-k">=</span><span class="pl-c1">True</span>)
 
 <span class="pl-c"># Print the solution:</span>
 obj, sol <span class="pl-k">=</span> solution
@@ -339,7 +339,7 @@ vbpsolver.print_solution(obj, sol)</pre></div>
 <p>Examples: <a href="https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example.py">example.py</a>.</p>
 
 <h3>
-<a id="user-content-low-level-api" class="anchor" href="#low-level-api" aria-hidden="true"><span class="octicon octicon-link"></span></a>Low-level API</h3>
+<a id="user-content-low-level-api" class="anchor" href="#low-level-api" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Low-level API</h3>
 
 <p>How to import:</p>
 
