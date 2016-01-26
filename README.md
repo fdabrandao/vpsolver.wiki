@@ -57,7 +57,6 @@ Without the python interface:
 $ ./configure
 $ make
 $ make install
-$ bash test.sh
 ```
 With the python interface: 
 
