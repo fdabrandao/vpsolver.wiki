@@ -26,7 +26,7 @@ print "sol:", sol
 vbpsolver.print_solution(obj, sol)
 ```
 
-The high level API (`pyvpsolver.solvers`) includes two solvers: `vbpsolver` (for vector packing) and `mvbpsolver` (for multiple-choice vector packing).
+The high level API (`pyvpsolver.solvers`) includes two solvers: `vbpsolver` (for vector packing) and `mvpsolver` (for multiple-choice vector packing).
 
 #### Vector Packing Solver functions
 
@@ -58,11 +58,11 @@ Examples: [example_vbp.py](https://github.com/fdabrandao/vpsolver/blob/master/ex
 
 How to import:
 
-* `from pyvpsolver.solvers import mvbpsolver`.
+* `from pyvpsolver.solvers import mvpsolver`.
 
 How to use:
 
-* `obj, lst_sol = mvbpsolver.solve(Ws, Cs, Qs, ws, b, verbose=False, script="vpsolver_glpk.sh")`
+* `obj, lst_sol = mvpsolver.solve(Ws, Cs, Qs, ws, b, verbose=False, script="vpsolver_glpk.sh")`
     * Important arguments:
         * `Ws`: Bin capacities;
         * `Cs`: Bin costs;
