@@ -142,7 +142,7 @@ Usage:
 $ bin/vbp2afg example.vbp graph.afg  
 # 2. Convert the arc-flow graph into a .mps file model.mps:  
 $ bin/afg2mps graph.afg model.mps  
-# 3. Solve the MIP model and stores the solution in vars.sol:  
+# 3. Solve the MIP model and store the solution in vars.sol:
 $ scritps/vpsolver_gurobi.sh --mps model.mps --wsol vars.sol
 # 4. Extract the vector packing solution:  
 $ bin/vbpsol graph.afg vars.sol  
