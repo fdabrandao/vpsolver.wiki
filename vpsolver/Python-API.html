@@ -81,7 +81,7 @@ obj, sol <span class="pl-k">=</span> vbpsolver.solve(
 <span class="pl-c1">print</span> <span class="pl-s"><span class="pl-pds">"</span>sol:<span class="pl-pds">"</span></span>, sol
 vbpsolver.print_solution(obj, sol)</pre></div>
 
-<p>The high level API (<code>pyvpsolver.solvers</code>) includes two solvers: <code>vbpsolver</code> (for vector packing) and <code>mvbpsolver</code> (for multiple-choice vector packing).</p>
+<p>The high level API (<code>pyvpsolver.solvers</code>) includes two solvers: <code>vbpsolver</code> (for vector packing) and <code>mvpsolver</code> (for multiple-choice vector packing).</p>
 
 <h4>
 <a id="user-content-vector-packing-solver-functions" class="anchor" href="#vector-packing-solver-functions" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Vector Packing Solver functions</h4>
@@ -104,11 +104,11 @@ vbpsolver.print_solution(obj, sol)</pre></div>
 
 <ul>
 <li>
-<code>W</code>: Bin capacity;</li>
+<code>W</code>: bin capacity;</li>
 <li>
-<code>w</code>: Item weights;</li>
+<code>w</code>: item weights;</li>
 <li>
-<code>b</code>: Item demands;</li>
+<code>b</code>: item demands;</li>
 <li>
 <code>script</code>: VPSolver script that will be used to solve the model.</li>
 </ul>
@@ -156,29 +156,29 @@ vbpsolver.print_solution(obj, sol)</pre></div>
 
 <ul>
 <li>
-<code>from pyvpsolver.solvers import mvbpsolver</code>.</li>
+<code>from pyvpsolver.solvers import mvpsolver</code>.</li>
 </ul>
 
 <p>How to use:</p>
 
 <ul>
 <li>
-<p><code>obj, lst_sol = mvbpsolver.solve(Ws, Cs, Qs, ws, b, verbose=False, script="vpsolver_glpk.sh")</code></p>
+<p><code>obj, lst_sol = mvpsolver.solve(Ws, Cs, Qs, ws, b, verbose=False, script="vpsolver_glpk.sh")</code></p>
 
 <ul>
 <li>Important arguments:
 
 <ul>
 <li>
-<code>Ws</code>: Bin capacities;</li>
+<code>Ws</code>: bin capacities;</li>
 <li>
-<code>Cs</code>: Bin costs;</li>
+<code>Cs</code>: bin costs;</li>
 <li>
-<code>Qs</code>: Number of bins available;</li>
+<code>Qs</code>: number of bins available;</li>
 <li>
-<code>ws</code>: Item weights;</li>
+<code>ws</code>: item weights;</li>
 <li>
-<code>b</code>: Item demands;</li>
+<code>b</code>: item demands;</li>
 <li>
 <code>script</code>: VPSolver script that will be used to solve the model.</li>
 </ul>
@@ -230,8 +230,8 @@ vbpsolver.print_solution(obj, sol)</pre></div>
 
 <span class="pl-c"># Create a vector packing instance:</span>
 instance <span class="pl-k">=</span> VBP(
-    [<span class="pl-c1">5180</span>], <span class="pl-c"># bin capacity</span>
-    [<span class="pl-c1">1120</span>, <span class="pl-c1">1250</span>, <span class="pl-c1">520</span>, <span class="pl-c1">1066</span>, <span class="pl-c1">1000</span>, <span class="pl-c1">1150</span>], <span class="pl-c"># item weights</span>
+    (<span class="pl-c1">5180</span>,), <span class="pl-c"># bin capacity</span>
+    [(<span class="pl-c1">1120</span>,), (<span class="pl-c1">1250</span>,), (<span class="pl-c1">520</span>,), (<span class="pl-c1">1066</span>,), (<span class="pl-c1">1000</span>,), (<span class="pl-c1">1150</span>,)], <span class="pl-c"># item weights</span>
     [<span class="pl-c1">9</span>, <span class="pl-c1">5</span>, <span class="pl-c1">91</span>, <span class="pl-c1">18</span>, <span class="pl-c1">11</span>, <span class="pl-c1">64</span>], <span class="pl-c"># item demands</span>
     <span class="pl-v">verbose</span><span class="pl-k">=</span><span class="pl-c1">False</span>
 )

@@ -60,7 +60,7 @@ Porto, Portugal. All rights reserved. E-mail: <a href="mailto:fdabrandao@dcc.fc.
 <p><a href="https://github.com/fdabrandao/vpsolver">VPSolver</a> is a vector packing solver based on an arc-flow formulation with graph
 compression.  VPSolver generates very strong models (equivalent to Gilmore and
 Gomory's) that can be solved using general-purpose mixed-integer programming
-solvers such as Gurobi and GLPK [1]. VPSolver does not explicitly require any MIP
+solvers such as Gurobi and GLPK (see, e.g., [1] and [2]). VPSolver does not explicitly require any MIP
 solver in particular, though a good  MIP solver may be necessary for solving
 large models.</p>
 
@@ -137,8 +137,7 @@ large models.</p>
 
 <div class="highlight highlight-source-shell"><pre>$ ./configure
 $ make
-$ make install
-$ bash <span class="pl-c1">test</span>.sh</pre></div>
+$ sudo make install</pre></div>
 
 <p>With the python interface: </p>
 
@@ -146,6 +145,13 @@ $ bash <span class="pl-c1">test</span>.sh</pre></div>
 $ pip install . --upgrade
 $ bash test.sh
 </code></pre>
+
+<p>Or simply install from the <a href="https://pypi.python.org/pypi/pyvpsolver">repository</a>:</p>
+
+<pre><code>$ pip install pyvpsolver
+</code></pre>
+
+<p>Note: use <code>pip install pyvpsolver --pre</code> if you want to install the latest pre-release.</p>
 
 <h2>
 <a id="user-content-docker" class="anchor" href="#docker" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Docker</h2>
@@ -286,25 +292,28 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg</pre></div>
 <p>VPSolver was proposed in:</p>
 
 <ul>
-<li>[1] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
+<li><p>[1] Brandão, F. and Pedroso, J. P. (2016). Bin packing and related problems: General arc-flow formulation with graph compression.
+Computers &amp; Operations Research, 69:56 – 67.<br>
+doi: <a href="http://authors.elsevier.com/a/1SKHP15N8Rug2A">http://dx.doi.org/10.1016/j.cor.2015.11.009</a>.</p></li>
+<li><p>[2] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
 General Arc-flow Formulation with Graph Compression. Technical Report
 DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
-Porto, Portugal.
-Available at: <a href="http://arxiv.org/abs/1310.6887">http://arxiv.org/abs/1310.6887</a>.</li>
+Porto, Portugal.<br>
+Available at: <a href="http://arxiv.org/abs/1310.6887">http://arxiv.org/abs/1310.6887</a>.</p></li>
 </ul>
 
 <p>See also:</p>
 
 <ul>
-<li><p>[2] Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
+<li><p>[3] Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-13,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.</p></li>
-<li><p>[3] Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
+<li><p>[4] Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-09,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.</p></li>
-<li><p>[4] Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
+<li><p>[5] Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
 Master’s thesis, Faculdade de Ciências da Universidade do Porto, Portugal.</p></li>
-<li><p>[5] Computational results on several benchmark test data sets:<br>
+<li><p>[6] Computational results on several benchmark test data sets:<br>
 <a href="http://www.dcc.fc.up.pt/%7Efdabrandao/research/vpsolver/results/">http://www.dcc.fc.up.pt/~fdabrandao/research/vpsolver/results/</a></p></li>
 </ul>
 
