@@ -56,7 +56,7 @@ Without the python interface:
 ```bash
 $ ./configure
 $ make
-$ make install
+$ sudo make install
 ```
 With the python interface: 
 
