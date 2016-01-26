@@ -65,6 +65,11 @@ $ pip install -r requirements.txt
 $ pip install . --upgrade
 $ bash test.sh
 ```
+Or simply install from the [repository](https://pypi.python.org/pypi/pyvpsolver):
+
+```
+$ pip install pyvpsolver
+```
 
 ## Docker
 
