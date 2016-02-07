@@ -54,7 +54,7 @@ It has been successfully compiled and run on the following platforms:
 Without the python interface: 
 
 ```bash
-$ ./configure
+$ ./configure CXXFLAGS="" LDFLAGS=""
 $ make
 $ sudo make install
 ```
