@@ -31,7 +31,7 @@ For more details, please refer to the [project wiki](https://github.com/fdabrand
 
 * MIP solver: Gurobi, CPLEX, GLPK, COIN-OR, SCIP, lp_solve, ...  
 * UNIX-like operating system or a UNIX-like environment such as [Cygwin](https://www.cygwin.com/)
-* `g++ >= 4.8`; `make >= 3.0`; `bash >= 3.0`
+* `g++ >= 4.8`; `automake >= 1.14`; `bash >= 3.0`
       
 #### Optional
 
