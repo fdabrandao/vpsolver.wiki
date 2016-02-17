@@ -8,7 +8,7 @@ Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 [VPSolver](https://github.com/fdabrandao/vpsolver) is a vector packing solver based on an arc-flow formulation with graph
 compression.  VPSolver generates very strong models (equivalent to Gilmore and
 Gomory's) that can be solved using general-purpose mixed-integer programming
-solvers such as Gurobi and GLPK (see, e.g., [1] and [2]). VPSolver does not explicitly require any MIP
+solvers such as Gurobi and GLPK (see, e.g., [2] and [3]). VPSolver does not explicitly require any MIP
 solver in particular, though a good  MIP solver may be necessary for solving
 large models.
 
@@ -134,7 +134,7 @@ The Web App can then be accessed on a web browser at `http://127.0.0.1:5555/`.
 
 ## VPSolver binaries
 
-* `$ bin/vpsolver intance.vbp`: solves a vector packing instance using the method proposed in [1]. Note: requires Gurobi 5.0.0 or superior;
+* `$ bin/vpsolver intance.vbp`: solves a vector packing instance using the method proposed in [2]. Note: requires Gurobi 5.0.0 or superior;
 * `$ bin/vbp2afg instance.vbp graph.afg`: builds an arc-flow graph `graph.afg` for `instance.vbp`;
 * `$ bin/afg2mps graph.afg model.mps`: creates a MPS model `model.mps` for `graph.afg`;
 * `$ bin/afg2lp graph.afg model.lp`: creates a LP model `model.lp` for `graph.afg`;
@@ -184,21 +184,22 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
 * `docs/reports/`: technical reports on the underlying algorithms and models
 
 ## Reports
+
+The current solution method is described in:
+
+* [1] Brandão, F. (2016). VPSolver 3: Multiple-choice Vector Packing Solver. [arXiv:1602.04876](http://arxiv.org/abs/1602.04876).
+
 VPSolver was proposed in:
 
-* [1] Brandão, F. and Pedroso, J. P. (2016). Bin packing and related problems: General arc-flow formulation with graph compression.
+* [2] Brandão, F. and Pedroso, J. P. (2016). Bin packing and related problems: General arc-flow formulation with graph compression.
 Computers & Operations Research, 69:56 – 67.  
-doi: [http://dx.doi.org/10.1016/j.cor.2015.11.009](http://authors.elsevier.com/a/1SKHP15N8Rug2A).
+doi: [http://dx.doi.org/10.1016/j.cor.2015.11.009](http://dx.doi.org/10.1016/j.cor.2015.11.009).
 
-* [2] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
+* [3] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
 General Arc-flow Formulation with Graph Compression. Technical Report
 DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
 Porto, Portugal.  
 Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887).
-
-The current solution method is described in:
-
-* [3] Brandão, F. (2016). VPSolver 3: Multiple-choice Vector Packing Solver. [arXiv:1602.04876](http://arxiv.org/abs/1602.04876).
 
 See also:
 
