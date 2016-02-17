@@ -205,10 +205,10 @@ Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal
 
 * [5] Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-09,
-Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal. 
+Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal. [arXiv:1502.02899](http://arxiv.org/abs/1502.02899).
 
 * [6] Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
-Master’s thesis, Faculdade de Ciências da Universidade do Porto, Portugal. [arXiv:1502.02899](http://arxiv.org/abs/1502.02899).
+Master’s thesis, Faculdade de Ciências da Universidade do Porto, Portugal.
 
 * [7] Computational results on several benchmark test data sets:  
 http://www.dcc.fc.up.pt/~fdabrandao/research/vpsolver/results/
