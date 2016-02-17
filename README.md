@@ -183,7 +183,7 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
 * `examples/`: vpsolver and pyvpsolver examples
 * `docs/reports/`: technical reports on the underlying algorithms and models
 
-## Reports
+## References
 
 The current solution method is described in:
 
