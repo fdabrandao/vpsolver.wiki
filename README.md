@@ -198,7 +198,7 @@ Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887).
 
 The current solution method is described in:
 
-[3] Brandão, F. (2016). VPSolver 3: Multiple-choice Vector Packing Solver. [arXiv:1602.04876]([http://arxiv.org/abs/1602.04876]).
+* [3] Brandão, F. (2016). VPSolver 3: Multiple-choice Vector Packing Solver. [arXiv:1602.04876](http://arxiv.org/abs/1602.04876).
 
 See also:
 
