@@ -196,20 +196,24 @@ DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
 Porto, Portugal.  
 Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887).
 
+The current solution method is described in:
+
+[3] Brandão, F. (2016). VPSolver 3: Multiple-choice Vector Packing Solver. [arXiv:1602.04876]([http://arxiv.org/abs/1602.04876]).
+
 See also:
 
-* [3] Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
+* [4] Brandão, F. and Pedroso, J. P. (2013). Multiple-choice Vector Bin Packing:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-13,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.
 
-* [4] Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
+* [5] Brandão, F. and Pedroso, J. P. (2013). Cutting Stock with Binary Patterns:
 Arc-flow Formulation with Graph Compression. Technical Report DCC-2013-09,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal.
 
-* [5] Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
+* [6] Brandão, F. (2012). Bin Packing and Related Problems: Pattern-Based Approaches 
 Master’s thesis, Faculdade de Ciências da Universidade do Porto, Portugal.
 
-* [6] Computational results on several benchmark test data sets:  
+* [7] Computational results on several benchmark test data sets:  
 http://www.dcc.fc.up.pt/~fdabrandao/research/vpsolver/results/
 
 
