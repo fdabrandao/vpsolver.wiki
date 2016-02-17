@@ -89,7 +89,7 @@ $ docker pull fdabrandao/vpsolver
 Option 2: `clone` VPSolver and `build` locally:
 
 ```bash 
-$ git clone git@github.com:fdabrandao/vpsolver.git vpsolver
+$ git clone https://github.com/fdabrandao/vpsolver.git vpsolver
 $ docker build -t fdabrandao/vpsolver vpsolver
 ```
 
