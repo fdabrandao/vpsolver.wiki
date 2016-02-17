@@ -198,8 +198,7 @@ doi: [http://dx.doi.org/10.1016/j.cor.2015.11.009](http://dx.doi.org/10.1016/j.c
 * [3] Brandão, F. and Pedroso, J. P. (2013). Bin Packing and Related Problems:
 General Arc-flow Formulation with Graph Compression. Technical Report
 DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
-Porto, Portugal.  
-Available at: [http://arxiv.org/abs/1310.6887](http://arxiv.org/abs/1310.6887).
+Porto, Portugal. [arXiv:1310.6887](http://arxiv.org/abs/1310.6887).
 
 See also:
 
