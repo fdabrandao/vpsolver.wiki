@@ -132,8 +132,8 @@ The Web App can then be accessed on a web browser at `http://127.0.0.1:5555/`.
 
 ## VPSolver binaries
 
-* `$ bin/vpsolver intance.vbp`: solves a vector packing instance using the method proposed in [\[2\]](#references). Note: requires Gurobi 5.0.0 or superior;
-* `$ bin/vbp2afg instance.vbp graph.afg`: builds an arc-flow graph `graph.afg` for `instance.vbp`;
+* `$ bin/vpsolver intance.vbp/.mvp`: solves a multiple-choice vector packing instance using the method proposed in [\[1\]](#references). Note: requires Gurobi 5.0.0 or superior;
+* `$ bin/vbp2afg instance.vbp/.mvp graph.afg`: builds an arc-flow graph `graph.afg` for `instance.vbp/.mvp`;
 * `$ bin/afg2mps graph.afg model.mps`: creates a MPS model `model.mps` for `graph.afg`;
 * `$ bin/afg2lp graph.afg model.lp`: creates a LP model `model.lp` for `graph.afg`;
 * `$ bin/vbpsol graph.afg vars.sol`: extracts a vector packing solution from an arc-flow solution `vars.sol` associated with the graph `graph.afg`.
@@ -165,7 +165,7 @@ solvers:
 Usage:
 
 ```bash
-$ vpsolver_X.sh --vbp instance.vbp
+$ vpsolver_X.sh --vbp/--mvp instance.vbp/.mvp
 $ vpsolver_X.sh --afg graph.afg
 $ vpsolver_X.sh --mps/--lp model.mps/.lp
 $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
