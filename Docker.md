@@ -14,7 +14,7 @@ user@locahost ~$ docker pull fdabrandao/vpsolver
 Option 2: `clone` VPSolver and `build` locally:
 
 ```bash 
-user@locahost ~$ git clone git@github.com:fdabrandao/vpsolver.git vpsolver
+user@locahost ~$ git clone https://github.com/fdabrandao/vpsolver.git vpsolver
 user@locahost ~$ docker build -t fdabrandao/vpsolver vpsolver
 ```
 
