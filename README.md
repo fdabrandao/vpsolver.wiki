@@ -184,30 +184,30 @@ $ vpsolver_X.sh --mps/--lp model.mps/.lp --afg graph.afg
 
 The current solution method is described in:
 
-* [1] Brandão, F. (2016). **VPSolver 3: Multiple-choice Vector Packing Solver.** [arXiv:1602.04876](http://arxiv.org/abs/1602.04876).
+* [1] Brandão, F. (2016). _VPSolver 3: Multiple-choice Vector Packing Solver._ [arXiv:1602.04876](http://arxiv.org/abs/1602.04876).
 
 VPSolver was proposed in:
 
-* [2] Brandão, F. and Pedroso, J. P. (2016). **Bin packing and related problems: General arc-flow formulation with graph compression.**
+* [2] Brandão, F. and Pedroso, J. P. (2016). _Bin packing and related problems: General arc-flow formulation with graph compression._
 Computers & Operations Research, 69:56 – 67.  
 doi: [http://dx.doi.org/10.1016/j.cor.2015.11.009](http://dx.doi.org/10.1016/j.cor.2015.11.009).
 
-* [3] Brandão, F. and Pedroso, J. P. (2013). **Bin Packing and Related Problems:
-General Arc-flow Formulation with Graph Compression.** Technical Report
+* [3] Brandão, F. and Pedroso, J. P. (2013). _Bin Packing and Related Problems:
+General Arc-flow Formulation with Graph Compression._ Technical Report
 DCC-2013-08, Faculdade de Ciências da Universidade do Porto, Universidade do
 Porto, Portugal. [arXiv:1310.6887](http://arxiv.org/abs/1310.6887).
 
 See also:
 
-* [4] Brandão, F. and Pedroso, J. P. (2013). **Multiple-choice Vector Bin Packing:
-Arc-flow Formulation with Graph Compression.** Technical Report DCC-2013-13,
+* [4] Brandão, F. and Pedroso, J. P. (2013). _Multiple-choice Vector Bin Packing:
+Arc-flow Formulation with Graph Compression._ Technical Report DCC-2013-13,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal. [arXiv:1312.3836](http://arxiv.org/abs/1312.3836)
 
-* [5] Brandão, F. and Pedroso, J. P. (2013). **Cutting Stock with Binary Patterns:
-Arc-flow Formulation with Graph Compression.** Technical Report DCC-2013-09,
+* [5] Brandão, F. and Pedroso, J. P. (2013). _Cutting Stock with Binary Patterns:
+Arc-flow Formulation with Graph Compression._ Technical Report DCC-2013-09,
 Faculdade de Ciências da Universidade do Porto, Universidade do Porto, Portugal. [arXiv:1502.02899](http://arxiv.org/abs/1502.02899).
 
-* [6] Brandão, F. (2012). **Bin Packing and Related Problems: Pattern-Based Approaches.** 
+* [6] Brandão, F. (2012). _Bin Packing and Related Problems: Pattern-Based Approaches._ 
 Master’s thesis, Faculdade de Ciências da Universidade do Porto, Portugal.
 
 * [7] Computational results on several benchmark test data sets:  
