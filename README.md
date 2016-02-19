@@ -70,7 +70,7 @@ Or simply install from the [repository](https://pypi.python.org/pypi/pyvpsolver)
 ```
 $ pip install pyvpsolver
 ```
-Note: use `pip install pyvpsolver --pre` if you want to install the latest pre-release.
+Note: Use `pip install pyvpsolver --pre` if you want to install the latest pre-release.
 
 ## Docker
 
