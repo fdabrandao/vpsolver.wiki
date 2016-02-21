@@ -43,15 +43,15 @@ How to use:
         * `W`: bin capacity;
         * `w`: item weights;
         * `b`: item demands;
-        * `script`: VPSolver script that will be used to solve the model;
+        * `script`: VPSolver script that should be used to solve the model;
         * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
         * `sol`: solution.
-* `vbpsolver.print_solution(obj, sol)`
+* `vbpsolver.print_solution(obj, lst_sol)`
     * Important arguments:
         * `obj`: objective value;
-        * `sol`: solution.
+        * `lst_sol`: solution.
     * Outputs:
         * The solution formatted.
 
@@ -65,26 +65,27 @@ How to import:
 
 How to use:
 
-* `obj, lst_sol = mvpsolver.solve(Ws, Cs, Qs, ws, b, verbose=False, script="vpsolver_glpk.sh")`
+* `obj, lst_sol = mvpsolver.solve(Ws, Cs, Qs, ws, b, script=None, script_options=None, verbose=False)`
     * Important arguments:
         * `Ws`: bin capacities;
         * `Cs`: bin costs;
         * `Qs`: number of bins available;
         * `ws`: item weights;
         * `b`: item demands;
-        * `script`: VPSolver script that will be used to solve the model.
+        * `script`: VPSolver script that should be used to solve the model;
+        * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
-        * `lst_sol`: a list with solutions for each bin.
+        * `lst_sol`: a list of solutions for each bin type.
 
-* `mvbpsolver.print_solution(obj, lst_sol)`
+* `mvpsolver.print_solution(obj, lst_sol)`
     * Important arguments:
         * `obj`: objective value
         * `sol`: solution
     * Outputs:
         * The solution formatted.
 
-Examples: [example_mvbp.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_mvbp.py) and [example_vsbpp.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_vsbpp.py).
+Examples: [example_mvp.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_mvp.py) and [example_vsbpp.py](https://github.com/fdabrandao/vpsolver/blob/master/examples/vpsolver/example_vsbpp.py).
 
 ### Mid-level API
 
