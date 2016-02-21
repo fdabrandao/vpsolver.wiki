@@ -67,9 +67,9 @@ How to use:
 
 * `obj, lst_sol = mvpsolver.solve(Ws, Cs, Qs, ws, b, script=None, script_options=None, verbose=False)`
     * Important arguments:
-        * `Ws`: bin capacities;
-        * `Cs`: bin costs;
-        * `Qs`: number of bins available;
+        * `Ws`: bin capacities for each bin type;
+        * `Cs`: bin costs for each bin type;
+        * `Qs`: number of bins available for each type (-1 if infinity);
         * `ws`: item weights;
         * `b`: item demands;
         * `script`: VPSolver script that should be used to solve the model;
@@ -92,20 +92,19 @@ Examples: [example_mvp.py](https://github.com/fdabrandao/vpsolver/blob/master/ex
 Example:
 
 ```python
-from pyvpsolver import VPSolver          # from low-level API
-from pyvpsolver import VBP, AFG, MPS, LP # from mid-level API
-from pyvpsolver.solvers import vbpsolver # from high-level API
+from pyvpsolver import VPSolver               # from the low-level API
+from pyvpsolver import VBP, AFG, MPS, LP      # from the mid-level API
+from pyvpsolver.solvers import vbpsolver      # from the high-level API
 
 # Create a vector packing instance:
 instance = VBP(
     (5180,), # bin capacity
     [(1120,), (1250,), (520,), (1066,), (1000,), (1150,)], # item weights
-    [9, 5, 91, 18, 11, 64], # item demands
-    verbose=False
+    [9, 5, 91, 18, 11, 64] # item demands
 )
 
 # Create an arc-flow graph for the instance:
-afg = AFG(instanceA, verbose=False)
+afg = AFG(instanceA, verbose=True)
 
 # Create .mps model for the graph:
 mps_model = MPS(afg, verbose=False)
@@ -120,15 +119,25 @@ vbpsolver.print_solution(obj, sol)
 
 How to import:
 
-* `from pyvpsolver import VBP, AFG, MPS, LP`.
+* `from pyvpsolver import VBP, MVP, AFG, MPS, LP`.
 
 Objects:
 
-* `VBP` objects: `VBP(W, w, b, verbose=None)`
+* `VBP` objects: `VBP(W, w, b, binary=False, verbose=False)`
     * Important arguments:
-        * `W`: Bin capacity;
-        * `w`: Item weights;
-        * `b`: Item demands.      
+        * `W`: bin capacity;
+        * `w`: item weights;
+        * `b`: item demands;
+        * `binary`:  binary patterns (if `True`) or general integer patterns (if `False`).  
+
+* `MVP` objects: `MVP(Ws, Cs, Qs, ws, b, binary=False, verbose=False)`
+    * Important arguments:
+        * `Ws`: bin capacities for each bin type;
+        * `Cs`: bin costs for each bin type;
+        * `Qs`: number of bins available for each type (-1 if infinity);
+        * `ws`: list of lists of weights of item incarnations;
+        * `b`: item demands;
+        * `binary`:  binary patterns (if `True`) or general integer patterns (if `False`).  
 
 * `AFG` objects: `AFG(instance, verbose=None)`
     * Important arguments:
