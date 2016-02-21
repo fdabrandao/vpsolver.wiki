@@ -39,7 +39,7 @@ How to import:
 How to use:
 
 * `obj, sol = vbpsolver.solve(W, w, b, script=None, script_options=None, verbose=None)`
-    * Important arguments:
+    * Important parameters:
         * `W`: bin capacity;
         * `w`: item weights;
         * `b`: item demands;
@@ -49,7 +49,7 @@ How to use:
         * `obj`: objective value;
         * `sol`: solution.
 * `vbpsolver.print_solution(obj, lst_sol)`
-    * Important arguments:
+    * Important parameters:
         * `obj`: objective value;
         * `lst_sol`: solution.
     * Outputs:
@@ -66,7 +66,7 @@ How to import:
 How to use:
 
 * `obj, lst_sol = mvpsolver.solve(Ws, Cs, Qs, ws, b, script=None, script_options=None, verbose=False)`
-    * Important arguments:
+    * Important parameters:
         * `Ws`: bin capacities for each bin type;
         * `Cs`: bin costs for each bin type;
         * `Qs`: number of bins available for each type (-1 if infinity);
@@ -79,7 +79,7 @@ How to use:
         * `lst_sol`: a list of solutions for each bin type.
 
 * `mvpsolver.print_solution(obj, lst_sol)`
-    * Important arguments:
+    * Important parameters:
         * `obj`: objective value
         * `sol`: solution
     * Outputs:
@@ -124,14 +124,14 @@ How to import:
 Objects:
 
 * `VBP` objects: `VBP(W, w, b, binary=False, verbose=False)`
-    * Important arguments:
+    * Important parameters:
         * `W`: bin capacity;
         * `w`: item weights;
         * `b`: item demands;
         * `binary`:  binary patterns (if `True`) or general integer patterns (if `False`).  
 
 * `MVP` objects: `MVP(Ws, Cs, Qs, ws, b, binary=False, verbose=False)`
-    * Important arguments:
+    * Important parameters:
         * `Ws`: bin capacities for each bin type;
         * `Cs`: bin costs for each bin type;
         * `Qs`: number of bins available for each type (-1 if infinity);
@@ -140,19 +140,19 @@ Objects:
         * `binary`:  binary patterns (if `True`) or general integer patterns (if `False`).  
 
 * `AFG` objects: `AFG(instance, verbose=None)`
-    * Important arguments:
+    * Important parameters:
         * `instance`: a `VBP` object.
     * Creates:
         * an arc-flow graph for the vector packing instance.
 
 * `MPS` objects: `MPS(graph, verbose=None)`
-    * Important arguments:
+    * Important parameters:
         * `graph`: an `AFG` object.
     * Creates:
         * an MPS model.
 
 * `LP` objects: `LP(graph, verbose=None)`
-    * Important arguments:
+    * Important parameters:
         * `graph`: an `AFG` object.
     * Creates:
         * a LP model.
@@ -169,7 +169,7 @@ How to use:
 
 * `VPSolver.vbp2afg(vbp_file, afg_file, verbose=None)`
     * Description: creates arc-flow graphs for vector packing instances.
-    * Important arguments:
+    * Important parameters:
         * `vbp_file`: a .vbp file or a `VBP` object;
         * `afg_file`: a .afg file.
     * Actions:
@@ -177,7 +177,7 @@ How to use:
 
 * `VPSolver.afg2mps(afg_file, mps_file, verbose=None)`
     * Description: converts arc-flow grafts to MPS models.
-    * Important arguments:
+    * Important parameters:
         * `afg_file`: a .afg file or a `AFG` object;
         * `mps_file`: a .mps file.
     * Actions:
@@ -185,7 +185,7 @@ How to use:
 
 * `VPSolver.afg2lp(afg_file, lp_file, verbose=None)`
     * Description: converts arc-flow grafts to LP models.
-    * Important arguments:
+    * Important parameters:
         * `afg_file`: a .afg file or a `AFG` object;
         * `mps_file`: a .lp file.
     * Actions:
@@ -193,7 +193,7 @@ How to use:
 
 * `VPSolver.vbpsol(afg_file, sol_file, verbose=None)`
     * Description: extracts a vector packing solution from an arc-flow solution.
-    * Important arguments:
+    * Important parameters:
         * `afg_file`: a .afg file or a `AFG` object;
         * `sol_file`: a .sol solution file.
     * Actions:
@@ -201,16 +201,16 @@ How to use:
 
 * `VPSolver.vpsolver(vbp_file, verbose=None)`
     * Description: calls VPSolver.
-    * Important arguments:
+    * Important parameters:
         * `vbp_file`: a .vbp file or a `VBP` object;.
     * Actions:
         * calls `bin/vpsolver` to solve an instance (requires Gurobi).
 
 * `output, solution = VPSolver.script(script_name, arg1=None, arg2=None, verbose=None)`
     * Description: calls VPSolver scripts.
-    * Important arguments:
+    * Important parameters:
         * `script_name`: vpsolver script name (e.g., `vpsolver_glpk.sh`);
-        * `arg1`, `arg2`: arguments to be passed to the script.
+        * `arg1`, `arg2`: parameters to be passed to the script.
     * Actions:
         * calls `script_name` to solve an instance.
     * Usage examples:
@@ -223,9 +223,9 @@ How to use:
 
 * `VPSolver.set_verbose(verbose)`
     * Description: sets the default "verbose" behaviour.
-    * Arguments:
+    * Parameters:
         * `verbose`: `True` or `False`.
-    * Note: The default behaviour is overridden if the `verbose` argument is set to a value different from `None` in any API call.
+    * Note: The default behavior is overridden if the `verbose` parameter is set to a value different from `None` in any API call.
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
