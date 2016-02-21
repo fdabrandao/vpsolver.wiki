@@ -141,7 +141,7 @@ Objects:
 
 * `AFG` objects: `AFG(instance, verbose=None)`
     * Important parameters:
-        * `instance`: a `VBP` object.
+        * `instance`: a `VBP`/`MVP` object.
     * Creates:
         * an arc-flow graph for the vector packing instance.
 
