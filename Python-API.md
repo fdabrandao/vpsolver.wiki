@@ -2,7 +2,7 @@
 
 The VPSolver Python API has 3 levels:
 
-* [High-level API](#high-level-api): high level wrapper functions, easy and direct usage;
+* [High-level API](#high-level-api): high level wrapper functions (easy and direct usage);
 * [Mid-level API](#mid-level-api): objects that wrap calls to VPSolver executables;
 * [Low-level API](#low-level-api): direct calls to VPSolver scripts and executables.
 
@@ -19,14 +19,17 @@ b = [9, 5, 91, 18, 11, 64]
 
 # Solve a vector packing instance:
 obj, sol = vbpsolver.solve(
-    W, w, b, verbose=False, script="vpsolver_glpk.sh"
+    W, w, b, script="vpsolver_glpk.sh", verbose=False
 )
 print "obj:", obj
 print "sol:", sol
 vbpsolver.print_solution(obj, sol)
 ```
 
-The high level API (`pyvpsolver.solvers`) includes two solvers: `vbpsolver` (for vector packing) and `mvpsolver` (for multiple-choice vector packing).
+The high level API (`pyvpsolver.solvers`) includes several solvers:
+* `vbpsolver` (for vector packing);
+* `mvpsolver` or `mvpsolver2016` (for multiple-choice vector packing using the new algorithm);
+* `mvpsolver2013` (for multiple-choice vector packing using the old algorithm).
 
 #### Vector Packing Solver functions
 
