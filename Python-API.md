@@ -217,9 +217,9 @@ How to use:
     * Usage examples:
         * `VPSolver.script(script name, .vbp file/VBP object)`;
         * `VPSolver.script(script name, .mvp file/MVP object)`;
-        * `VPSolver.script(script name, .mps file/MPS object)`;
-        * `VPSolver.script(script name, .afg file)`;
+        * `VPSolver.script(script name, .afg file/AFG object)`;
         * `VPSolver.script(script name, .lp file/LP object)`;
+        * `VPSolver.script(script name, .mps file/MPS object)`;
         * `VPSolver.script(script name, .mps/.lp file, .afg file/AFG object)`;
         * `VPSolver.script(script name, MPS/LP object, .afg file/AFG object)`;
         * Note: the solution can only be extracted if the graph or the original instance are provided.
