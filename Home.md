@@ -17,5 +17,4 @@
 * Docker repository: <https://hub.docker.com/r/fdabrandao/vpsolver/>
 
 ***
-Copyright © Filipe Brandão. All rights reserved.  
-E-mail: <fdabrandao@dcc.fc.up.pt>. [[Homepage](http://www.dcc.fc.up.pt/~fdabrandao/)]
+Copyright © [Filipe Brandão](http://www.dcc.fc.up.pt/~fdabrandao/), 2013-2016. All rights reserved.
