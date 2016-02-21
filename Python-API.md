@@ -231,5 +231,5 @@ How to use:
     * Note: The default behavior is overridden if the `verbose` parameter is set to a value different from `None` in any API call.
 
 ***
-Copyright © Filipe Brandão. All rights reserved.  
+Copyright © 2013-2016, Filipe Brandão. All rights reserved.  
 E-mail: <fdabrandao@dcc.fc.up.pt>. [[Homepage](http://www.dcc.fc.up.pt/~fdabrandao/)]
