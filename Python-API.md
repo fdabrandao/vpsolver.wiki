@@ -26,10 +26,10 @@ print "sol:", sol
 vbpsolver.print_solution(obj, sol)
 ```
 
-The high level API (`pyvpsolver.solvers`) includes several solvers:
-* `vbpsolver` (for vector packing);
-* `mvpsolver` or `mvpsolver2016` (for multiple-choice vector packing using the new algorithm);
-* `mvpsolver2013` (for multiple-choice vector packing using the old algorithm).
+The high level API (`pyvpsolver.solvers`) includes:
+* `vbpsolver` - for vector packing;
+* `mvpsolver` - for multiple-choice vector packing;
+* additional solvers for other applications will be added soon.
 
 #### Vector Packing Solver functions
 
@@ -39,12 +39,13 @@ How to import:
 
 How to use:
 
-* `obj, sol = vbpsolver.solve(W, w, b, verbose=False, script="vpsolver_glpk.sh")`
+* `obj, sol = vbpsolver.solve(W, w, b, script=None, script_options=None, verbose=None)`
     * Important arguments:
         * `W`: bin capacity;
         * `w`: item weights;
         * `b`: item demands;
-        * `script`: VPSolver script that will be used to solve the model.
+        * `script`: VPSolver script that will be used to solve the model;
+        * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
         * `sol`: solution.
