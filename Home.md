@@ -6,9 +6,9 @@
 
 ### Wiki pages
 * [README](README)
-* [Docker setup](Docker)
 * [Python API](Python-API)
-* [PyMPL modelling toolbox](PyMPL)
+* [Docker setup](Docker)
+* [PyMPL modeling toolbox](PyMPL)
 
 ### Useful links
 * Project Homepage: <http://vpsolver.dcc.fc.up.pt/>
