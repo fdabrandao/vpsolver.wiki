@@ -92,9 +92,9 @@ Examples: [example_mvp.py](https://github.com/fdabrandao/vpsolver/blob/master/ex
 Example:
 
 ```python
-from pyvpsolver import VPSolver               # from the low-level API
-from pyvpsolver import VBP, AFG, MPS, LP      # from the mid-level API
-from pyvpsolver.solvers import vbpsolver      # from the high-level API
+from pyvpsolver import VPSolver           # from the low-level API
+from pyvpsolver import VBP, AFG, MPS, LP  # from the mid-level API
+from pyvpsolver.solvers import vbpsolver  # from the high-level API
 
 # Create a vector packing instance:
 instance = VBP(
