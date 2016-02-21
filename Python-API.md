@@ -43,7 +43,7 @@ How to use:
         * `W`: bin capacity;
         * `w`: item weights;
         * `b`: item demands;
-        * `script`: VPSolver script that should be used to solve the model;
+        * `script`: script that should be used to solve the model  (e.g., `vpsolver_glpk.sh`);
         * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
@@ -72,7 +72,7 @@ How to use:
         * `Qs`: number of bins available for each type (-1 if infinity);
         * `ws`: item weights;
         * `b`: item demands;
-        * `script`: VPSolver script that should be used to solve the model;
+        * `script`: script that should be used to solve the model (e.g., `vpsolver_glpk.sh`);
         * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
@@ -167,10 +167,10 @@ How to import:
 
 How to use:
 
-* `VPSolver.vbp2afg(vbp_file, afg_file, verbose=None)`
+* `VPSolver.vbp2afg(instance_file, afg_file, verbose=None)`
     * Description: creates arc-flow graphs for vector packing instances.
     * Important parameters:
-        * `vbp_file`: a .vbp file or a `VBP` object;
+        * `vbp_file`: a .vbp/.mvp file or a `VBP`/`MVP` object;
         * `afg_file`: a .afg file.
     * Actions:
         * calls `bin/vbp2afg` to write an arc-flow graph for `vbp_file` in `afg_file`.
@@ -199,30 +199,33 @@ How to use:
     * Actions:
         * calls `bin/vbpsol` to extract the vector packing solution from the arc-flow solution `sol_file` associated with the graph `afg_file`.
 
-* `VPSolver.vpsolver(vbp_file, verbose=None)`
+* `VPSolver.vpsolver(instance_file, verbose=None)`
     * Description: calls VPSolver.
     * Important parameters:
-        * `vbp_file`: a .vbp file or a `VBP` object;.
+        * `vbp_file`: a .vbp/.mvp file or a `VBP`/`MVP` object;.
     * Actions:
         * calls `bin/vpsolver` to solve an instance (requires Gurobi).
 
-* `output, solution = VPSolver.script(script_name, arg1=None, arg2=None, verbose=None)`
+* `output, solution = VPSolver.script(script_name, arg1=None, arg2=None, options=None, verbose=None)`
     * Description: calls VPSolver scripts.
     * Important parameters:
-        * `script_name`: vpsolver script name (e.g., `vpsolver_glpk.sh`);
-        * `arg1`, `arg2`: parameters to be passed to the script.
+        * `script_name`: VPSolver script name (e.g., `vpsolver_glpk.sh`);
+        * `arg1`, `arg2`: parameters to be passed to the script;
+        * `options`: options to be passed to the script.
     * Actions:
         * calls `script_name` to solve an instance.
     * Usage examples:
         * `VPSolver.script(script name, .vbp file/VBP object)`;
+        * `VPSolver.script(script name, .mvp file/MVP object)`;
         * `VPSolver.script(script name, .mps file/MPS object)`;
-        * `VPSolver.script(script name, .afg file/VBP object)`;
+        * `VPSolver.script(script name, .afg file)`;
         * `VPSolver.script(script name, .lp file/LP object)`;
-        * `VPSolver.script(script name, .mps file/.lp file/MPS object/LP object, .afg file/AFG object)`.
+        * `VPSolver.script(script name, .mps/.lp file, .afg file/AFG object)`;
+        * `VPSolver.script(script name, MPS/LP object, .afg file/AFG object)`;
         * Note: the solution can only be extracted if the graph or the original instance are provided.
 
 * `VPSolver.set_verbose(verbose)`
-    * Description: sets the default "verbose" behaviour.
+    * Description: sets the default "verbose" behavior.
     * Parameters:
         * `verbose`: `True` or `False`.
     * Note: The default behavior is overridden if the `verbose` parameter is set to a value different from `None` in any API call.
