@@ -149,7 +149,7 @@ Objects:
     * Important parameters:
         * `graph`: an `AFG` object.
     * Creates:
-        * an MPS model.
+        * a MPS model.
 
 * `LP` objects: `LP(graph, verbose=None)`
     * Important parameters:
