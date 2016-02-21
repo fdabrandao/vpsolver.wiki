@@ -9,5 +9,4 @@
 * PyPI repository: <https://pypi.python.org/pypi/PyMPL>
 
 ***
-Copyright © Filipe Brandão. All rights reserved.  
-E-mail: <fdabrandao@dcc.fc.up.pt>. [[Homepage](http://www.dcc.fc.up.pt/~fdabrandao/)]
+Copyright © 2013-2016 [Filipe Brandão](http://www.dcc.fc.up.pt/~fdabrandao/). All rights reserved.
