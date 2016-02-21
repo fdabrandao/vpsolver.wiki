@@ -21,8 +21,6 @@ b = [9, 5, 91, 18, 11, 64]
 obj, sol = vbpsolver.solve(
     W, w, b, script="vpsolver_glpk.sh", verbose=False
 )
-print "obj:", obj
-print "sol:", sol
 vbpsolver.print_solution(obj, sol)
 ```
 
