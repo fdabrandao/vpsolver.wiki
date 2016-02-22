@@ -38,7 +38,7 @@ How to import:
 
 How to use:
 
-* `obj, sol = vbpsolver.solve(W, w, b, script=None, script_options=None, verbose=None)`
+* `obj, lst_sol = vbpsolver.solve(W, w, b, script=None, script_options=None, verbose=None)`
     * Important parameters:
         * `W`: bin capacity;
         * `w`: item weights;
@@ -47,7 +47,7 @@ How to use:
         * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
-        * `sol`: solution.
+        * `lst_sol`: solution.
 * `vbpsolver.print_solution(obj, lst_sol)`
     * Important parameters:
         * `obj`: objective value;
