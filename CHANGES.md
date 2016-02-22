@@ -3,6 +3,15 @@ VPSolver Changelog
 
 Here you can see the full list of changes between each VPSolver release.
 
+Version 3.0.0
+-------------
+
+Released on February 23th 2016, codename Exotic Volcano
+
+- Various bugfixes.
+- New graph construction and compression algorithm for multiple-choice vector packing.
+- Dropped backwards support for all previous graph construction and compression algorithms.
+
 Version 2.0.0
 -------------
 
