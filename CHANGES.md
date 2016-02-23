@@ -6,7 +6,7 @@ Here you can see the full list of changes between each VPSolver release.
 Version 3.0.0
 -------------
 
-Released on February 23th 2016, codename Exotic Volcano
+Released on February 23th 2016, codename Onyx Panther
 
 - Various bugfixes.
 - New graph construction and compression algorithm for multiple-choice vector packing.
