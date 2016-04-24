@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased]
 
 ### Added
-- jupyter notebooks.
+- Jupyter Notebooks.
 
 
 ## [3.0.1] - 2016-02-23
@@ -44,19 +44,19 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.3.0] - 2015-07-27
 
 ### Added
-- Added an initial version of PyMPL.
+- Initial version of PyMPL.
 
 
 ## [1.2.0] - 2015-07-21
 
 ### Added
-- Added a Flask web app.
+- Flask web app.
 
 
 ## [1.1.0] - 2015-05-20
 
 ### Added
-- Added the python API (pyvpsolver).
+- Python API (pyvpsolver).
 
 
 ## [1.0.0] - 2013-11-06
