@@ -59,7 +59,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Python API (pyvpsolver).
 
 
-## [1.0.0] - 2013-11-06
+## 1.0.0 - 2013-11-06
 
 ### Added
 - First official release of the C++ implementation of VPSolver.
