@@ -64,7 +64,7 @@ With the python interface:
 ```
 $ pip install -r requirements.txt
 $ pip install . --upgrade
-$ bash test.sh
+$ cd examples; py.test -v --cov pyvpsolver
 ```
 Or simply install from the [repository](https://pypi.python.org/pypi/pyvpsolver):
 
