@@ -18,11 +18,11 @@ w = [(1120,1), (1250,1), (520,1), (1066,1), (1000,1), (1150,1)]
 b = [9, 5, 91, 18, 11, 64]
 
 # Solve a vector packing instance:
-obj, sol = vbpsolver.solve(
+solution = vbpsolver.solve(
     W, w, b, script="vpsolver_glpk.sh", verbose=False
 )
 # Print the solution:
-vbpsolver.print_solution(obj, sol)
+vbpsolver.print_solution(solution)
 ```
 
 The high level API (`pyvpsolver.solvers`) includes:
@@ -47,11 +47,11 @@ How to use:
         * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
-        * `lst_sol`: solution.
-* `vbpsolver.print_solution(obj, lst_sol)`
+        * `lst_sol`: patterns;
+        * `(obj, lst_sol)`: solution.
+* `vbpsolver.print_solution(solution)`
     * Important parameters:
-        * `obj`: objective value;
-        * `lst_sol`: solution.
+        * `solution = (obj, lst_sol)`: vector packing solution.
     * Outputs:
         * The solution formatted.
 
@@ -76,12 +76,11 @@ How to use:
         * `script_options`: options to pass to the script (optional).
     * Returns:
         * `obj`: objective value;
-        * `lst_sol`: a list of solutions for each bin type.
+        * `lst_sol`: a list of solutions for each bin type;
 
-* `mvpsolver.print_solution(obj, lst_sol)`
+* `mvpsolver.print_solution(solution)`
     * Important parameters:
-        * `obj`: objective value
-        * `sol`: solution
+        * `solution = (obj, lst_sol)`: vector packing solution
     * Outputs:
         * The solution formatted.
 
@@ -112,9 +111,12 @@ mps_model = MPS(afg, verbose=False)
 # Solve the model an extract the solution:
 out, solution = VPSolver.script("vpsolver_glpk.sh", mps_model, afg, verbose=True)
 
-# Print the solution:
+# Print the objective value:
 obj, sol = solution
-vbpsolver.print_solution(obj, sol)
+print("Objective: {}".format(obj))
+
+# Print the solution:
+vbpsolver.print_solution(solution)
 ``` 
 
 How to import:
