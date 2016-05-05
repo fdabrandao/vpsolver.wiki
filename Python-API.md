@@ -80,7 +80,7 @@ How to use:
 
 * `mvpsolver.print_solution(solution)`
     * Important parameters:
-        * `solution = (obj, lst_sol)`: vector packing solution
+        * `solution = (obj, lst_sol)`: multiple-choice vector packing solution.
     * Outputs:
         * The solution formatted.
 
