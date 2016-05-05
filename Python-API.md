@@ -6,6 +6,11 @@ The VPSolver Python API has 3 levels:
 * [Mid-level API](#mid-level-api): objects that wrap calls to VPSolver executables;
 * [Low-level API](#low-level-api): direct calls to VPSolver scripts and executables.
 
+Jupyter Notebooks for a quick introduction:
+
+* [Simple VBP example](https://github.com/fdabrandao/vpsolver/blob/master/examples/notebooks/example_vbp.ipynb)
+* [Simple MVP example](https://github.com/fdabrandao/vpsolver/blob/master/examples/notebooks/example_mvp.ipynb)
+
 ### High-level API
 
 Example:
