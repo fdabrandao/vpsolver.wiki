@@ -5,7 +5,7 @@ Docker is an open platform for building, shipping and running applications. Dock
 ### Docker Setup
 Install Docker [[Docker installation instructions](https://docs.docker.com/installation/)].
 
-Option 1: simply `pull` VPSolver from Docker [repository](https://hub.docker.com/r/fdabrandao/vpsolver/) (without building):
+Option 1: simply `pull` VPSolver from the Docker [repository](https://hub.docker.com/r/fdabrandao/vpsolver/) (without building):
 
 ```bash
 user@locahost ~$ docker pull fdabrandao/vpsolver
