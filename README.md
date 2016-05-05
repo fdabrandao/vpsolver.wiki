@@ -75,7 +75,7 @@ Note: use `pip install pyvpsolver --pre` if you want to install the latest pre-r
 
 ## Python interface
 
-Jupyter Notebooks for a quick introduction:
+The python interface is fully compatible with both python 2 and 3. See the Jupyter Notebooks for a quick introduction:
 
 * [Simple VBP example](https://github.com/fdabrandao/vpsolver/blob/master/examples/notebooks/example_vbp.ipynb)
 * [Simple MVP example](https://github.com/fdabrandao/vpsolver/blob/master/examples/notebooks/example_mvp.ipynb)
