@@ -8,7 +8,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Jupyter Notebooks.
 
 ### Changed
-- The syntax used in the .afg files.
+- The syntax used in the .vbp and .afg files.
 
 
 ## [3.0.1] - 2016-02-23
