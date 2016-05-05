@@ -185,7 +185,7 @@ For more details, please refer to the [manual](https://github.com/fdabrandao/vps
 * [src](https://github.com/fdabrandao/vpsolver/tree/develop/src): vpsolver source code in C++
 * [pyvpsolver](https://github.com/fdabrandao/vpsolver/tree/develop/pyvpsolver): pyvpsolver source code in Python
 * [examples](https://github.com/fdabrandao/vpsolver/tree/develop/examples): vpsolver and pyvpsolver examples
-* [examples/notebooks](https://github.com/fdabrandao/vpsolver/tree/develop/examples/notebooks/): Jupyter Notebooks
+* [examples/notebooks](https://github.com/fdabrandao/vpsolver/tree/develop/examples/notebooks/): jupyter notebooks
 * [docs/reports](https://github.com/fdabrandao/vpsolver/tree/develop/examples/docs/reports/): technical reports on the underlying algorithms and models
 
 ## References
