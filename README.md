@@ -132,15 +132,6 @@ URL: http://172.17.0.60:5555/
 
 For more details, please refer to the [project wiki](https://github.com/fdabrandao/vpsolver/wiki/docker).
 
-## VPSolver Web App
-VPSolver includes a Web App that can be started as follows:
-
-```
-$ python -m pyvpsolver.webapp.app
-```
-
-The Web App can then be accessed on a web browser at `http://127.0.0.1:5555/`.
-
 ## VPSolver binaries
 
 * `$ bin/vpsolver intance.vbp/.mvp`: solves a multiple-choice vector packing instance using the method described in [\[1\]](#references). Note: requires Gurobi 5.0.0 or superior;
