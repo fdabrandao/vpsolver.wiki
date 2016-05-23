@@ -34,7 +34,7 @@ For more details, please refer to the [project wiki](https://github.com/fdabrand
       
 #### Optional
 
-For the [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API) and [Web App](#vpsolver-web-app):
+For the [Python API](https://github.com/fdabrandao/vpsolver/wiki/Python-API) and Web App:
 
 * `python-2.7` or `python-3.x`
 * `python-pip`
